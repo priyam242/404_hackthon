@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import { PostOfficeProvider } from "@/components/PostOfficeProvider";
 import { TopPostBar } from "@/components/TopPostBar";
+import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -51,6 +52,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-[100dvh] flex-col antialiased">
         <PostOfficeProvider>
+          <ServiceWorkerRegistrar />
           <TopPostBar />
           <main className="flex-1">{children}</main>
           <footer className="border-t-2 border-[#2B2623]/20 bg-[#FDF3D0]/70 py-5 text-center text-xs text-[#594F49]">

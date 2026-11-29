@@ -5,6 +5,8 @@ export interface Dictionary {
   brandTag: string;
   soundMuted: string;
   soundReady: string;
+  soundToggleTitle: string;
+  offlineBadge: string;
   counterStatus: string;
   // 404 Page
   stampBadge: string;
@@ -24,6 +26,15 @@ export interface Dictionary {
   s02SlotLabel: string;
   s02SlotTitle: string;
   s02SlotBody: string;
+  deskStripTitle: string;
+  deskStripTip: string;
+  deskStripEnableSound: string;
+  deskStripSoundActive: string;
+  deskStripPostmark: string;
+  // Stamps Page
+  stampSavedUnit: string;
+  stampMainBtn: string;
+  stampTestBtn: string;
   // Home
   homeEyebrow: string;
   homeHeading: string;
@@ -39,8 +50,10 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
   en: {
     brandName: "Clover & Stamp",
     brandTag: "Counter 404",
-    soundMuted: "Sound: Muted",
-    soundReady: "Sound: Quiet Ink",
+    soundMuted: "Sound: Off",
+    soundReady: "Sound: On",
+    soundToggleTitle: "Toggle synthesized tactile post-desk sound effects",
+    offlineBadge: "Offline Post Mode — Carrier Pigeon Active",
     counterStatus: "POCKET POST DESK OPEN",
     stampBadge: "404 • ADDRESS MISSING",
     returnedLabel: "RETURNED TO SENDER — CLOVER LANE",
@@ -59,6 +72,14 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     s02SlotLabel: "SORTING TRAY STAGE • S02 READY",
     s02SlotTitle: "Postmaster Chip's Desk",
     s02SlotBody: "Reserved inspection mat for envelope flap-lift, rubber-stamp ink press, and Chip's sorting animations.",
+    deskStripTitle: "Desk Dispatch Corner",
+    deskStripTip: "Tip: Break the wax seal, click the envelope anywhere to thump strawberry ink, then drop it down the chute.",
+    deskStripEnableSound: "Turn Desk Sound On",
+    deskStripSoundActive: "Warm Ink Foley Active",
+    deskStripPostmark: "COUNTER 404 • LIVE PRESS",
+    stampSavedUnit: "SAVED",
+    stampMainBtn: "Main Post Office",
+    stampTestBtn: "Test /moon-cheese",
     homeEyebrow: "CLOVER LANE MAIN POST OFFICE • COUNTER 01",
     homeHeading: "Warm paper, crisp ink, and zero lost travellers.",
     homeLead: "Welcome to the Pocket Dead-Letter Desk. Explore our surviving dispatches, inspect commemorative stamps, or send a deliberately mistyped letter to test our real HTTP 404 recovery counter.",
@@ -71,8 +92,10 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
   hi: {
     brandName: "क्लोवर और स्टाम्प",
     brandTag: "काउंटर 404",
-    soundMuted: "ध्वनि: मौन",
-    soundReady: "ध्वनि: शांत स्याही",
+    soundMuted: "ध्वनि: बंद",
+    soundReady: "ध्वनि: चालू",
+    soundToggleTitle: "डाक डेस्क की हल्की ध्वनि चालू या बंद करें",
+    offlineBadge: "ऑफ़लाइन डाक मोड — संदेशवाहक कबूतर सक्रिय",
     counterStatus: "डाक डेस्क खुला है",
     stampBadge: "404 • पता अनुपलब्ध",
     returnedLabel: "प्रेषक को वापस — क्लोवर लेन",
@@ -91,6 +114,14 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     s02SlotLabel: "छंटाई ट्रे • S02 के लिए तैयार",
     s02SlotTitle: "पोस्टमास्टर चिप की मेज",
     s02SlotBody: "लिफाफा खोलने, रबर स्टाम्प और चिप के एनीमेशन के लिए सुरक्षित स्थान।",
+    deskStripTitle: "डेस्क प्रेषण कोना",
+    deskStripTip: "सुझाव: मोम की मुहर तोड़ें, लिफ़ाफ़े पर कहीं भी क्लिक करके मुहर लगाएँ, फिर बचाव शूट में डालें।",
+    deskStripEnableSound: "डेस्क ध्वनि चालू करें",
+    deskStripSoundActive: "स्याही व मुहर ध्वनि चालू",
+    deskStripPostmark: "काउंटर 404 • लाइव प्रेस",
+    stampSavedUnit: "सहेजे गए",
+    stampMainBtn: "मुख्य डाकघर",
+    stampTestBtn: "/moon-cheese जाँचें",
     homeEyebrow: "क्लोवर लेन मुख्य डाकघर • काउंटर 01",
     homeHeading: "गरम कागज, गहरी स्याही, और हर यात्री का सही ठिकाना।",
     homeLead: "पॉकेट डेड-लेटर डेस्क में आपका स्वागत है। बची हुई चिट्ठियाँ देखें, डाक टिकट निहारें, या असली HTTP 404 जांचने के लिए कोई गलत पता भेजें।",
@@ -103,8 +134,10 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
   gu: {
     brandName: "ક્લોવર અને સ્ટેમ્પ",
     brandTag: "કાઉન્ટર 404",
-    soundMuted: "અવાજ: મૌન",
-    soundReady: "અવાજ: શાંત શાહી",
+    soundMuted: "અવાજ: બંધ",
+    soundReady: "અવાજ: ચાલુ",
+    soundToggleTitle: "ટપાલ ડેસ્કના અવાજ ચાલુ અથવા બંધ કરો",
+    offlineBadge: "ઑફલાઇન પોસ્ટ મોડ — સંદેશવાહક કબૂતર સક્રિય",
     counterStatus: "પોસ્ટ ડેસ્ક ખુલ્લું છે",
     stampBadge: "404 • સરનામું અજાણ્યું",
     returnedLabel: "મોકલનારને પરત — ક્લોવર લેન",
@@ -123,6 +156,14 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     s02SlotLabel: "વર્ગીકરણ ટ્રે • S02 માટે તૈયાર",
     s02SlotTitle: "પોસ્ટમાસ્ટર ચિપનું ટેબલ",
     s02SlotBody: "કવર ખોલવા, રબર સ્ટેમ્પ અને ચિપના એનિમેશન માટે આરક્ષિત જગ્યા.",
+    deskStripTitle: "ડેસ્ક રવાનગી ખૂણો",
+    deskStripTip: "સૂચન: મીણની સીલ તોડો, પરબીડિયા પર ગમે ત્યાં ક્લિક કરીને સ્ટેમ્પ લગાવો અને પછી બચાવ શૂટમાં મૂકો.",
+    deskStripEnableSound: "ડેસ્ક અવાજ ચાલુ કરો",
+    deskStripSoundActive: "શાહી અને સ્ટેમ્પ અવાજ ચાલુ",
+    deskStripPostmark: "કાઉન્ટર 404 • લાઇવ પ્રેસ",
+    stampSavedUnit: "સાચવેલ",
+    stampMainBtn: "મુખ્ય પોસ્ટ ઓફિસ",
+    stampTestBtn: "/moon-cheese તપાસો",
     homeEyebrow: "ક્લોવર લેન મુખ્ય પોસ્ટ ઓફિસ • કાઉન્ટર 01",
     homeHeading: "હૂંફાળો કાગળ, સ્પષ્ટ શાહી અને દરેક મુસાફરનો સાચો રસ્તો.",
     homeLead: "પોકેટ ડેડ-લેટર ડેસ્કમાં આપનું સ્વાગત છે. જૂના પત્રો જુઓ, ટપાલ ટિકિટો નિહાળો અથવા સાચો HTTP 404 ચકાસવા ખોટું સરનામું મોકલો.",

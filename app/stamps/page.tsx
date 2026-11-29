@@ -94,7 +94,7 @@ function StampIllustration({ motif }: { motif: (typeof STAMPS)[number]["motif"] 
 }
 
 export default function StampsPage() {
-  const { locale } = usePostOffice();
+  const { locale, t } = usePostOffice();
   const [mounted, setMounted] = useState(false);
   const [tickets, setTickets] = useState<CancellationTicket[]>([]);
 
@@ -142,7 +142,7 @@ export default function StampsPage() {
           className="tactile-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg border-2 border-[#2B2623] bg-[#FDF3D0] px-4 py-2 text-sm font-bold text-[#2B2623] shadow-[3px_3px_0_#2B2623]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Main Post Office</span>
+          <span>{t.stampMainBtn}</span>
         </Link>
       </div>
 
@@ -197,7 +197,7 @@ export default function StampsPage() {
             </h2>
           </div>
           <span className="font-mono-code rounded bg-[#2B2623] px-2.5 py-1 text-xs font-bold text-[#FFF8E1]">
-            {mounted ? `${tickets.length} SAVED` : "0 SAVED"}
+            {mounted ? `${tickets.length} ${t.stampSavedUnit}` : `0 ${t.stampSavedUnit}`}
           </span>
         </div>
 
@@ -233,7 +233,7 @@ export default function StampsPage() {
               href="/moon-cheese"
               className="tactile-btn inline-flex items-center gap-1.5 rounded-md border-2 border-[#2B2623] bg-[#D93848] px-3.5 py-2 text-xs font-bold text-[#FFF8E1] shadow-[2px_2px_0_#2B2623]"
             >
-              <span>Test /moon-cheese</span>
+              <span>{t.stampTestBtn}</span>
             </Link>
           </div>
         )}

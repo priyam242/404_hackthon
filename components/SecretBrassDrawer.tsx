@@ -177,6 +177,9 @@ export function SecretBrassDrawer({
 
   const toggleCard = (id: string) => {
     setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("post404:sfx", { detail: { type: "flip" } }));
+    }
   };
 
   const passSerial = `DEPUTY-${formatOdometer(visitCount || 1)}-404`;

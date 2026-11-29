@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Volume2, VolumeX } from "lucide-react";
+import { Feather, Volume2, VolumeX } from "lucide-react";
 import { usePostOffice } from "./PostOfficeProvider";
 import type { Locale } from "@/lib/routes";
 
@@ -21,6 +22,22 @@ const LOCALES: { code: Locale; label: string; aria: string }[] = [
 export function TopPostBar() {
   const pathname = usePathname();
   const { locale, setLocale, soundMuted, toggleSound, t } = usePostOffice();
+  const [mounted, setMounted] = useState(false);
+  const [isOnline, setIsOnline] = useState(true);
+
+  useEffect(() => {
+    setMounted(true);
+    setIsOnline(typeof navigator !== "undefined" ? navigator.onLine : true);
+
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
 
   const routeLabel = (path: string) => {
     if (path === "/archive") {
@@ -94,19 +111,35 @@ export function TopPostBar() {
           })}
         </nav>
 
-        {/* Right utility pills: Sound placeholder + Language switcher */}
+        {/* Right utility pills: Offline indicator + Sound toggle + Language switcher */}
         <div className="flex flex-wrap items-center gap-2">
+          {mounted && !isOnline ? (
+            <span
+              role="status"
+              data-testid="offline-post-badge"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border-2 border-[#2B2623] bg-[#F4C95D] px-2.5 py-1 font-mono-code text-[11px] font-bold text-[#2B2623] shadow-[2px_2px_0_#2B2623]"
+            >
+              <Feather className="h-3.5 w-3.5 text-[#D93848]" aria-hidden="true" />
+              <span>{t.offlineBadge}</span>
+            </span>
+          ) : null}
+
           <button
             type="button"
             onClick={toggleSound}
             aria-pressed={!soundMuted}
-            title="S03 sound engine placeholder"
-            className="tactile-btn inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border-2 border-[#2B2623] bg-[#FDF3D0] px-3 py-1.5 font-mono-code text-xs font-semibold text-[#2B2623] shadow-[2px_2px_0_#2B2623] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D93848]"
+            title={t.soundToggleTitle}
+            data-testid="sound-toggle-btn"
+            className={`tactile-btn inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border-2 border-[#2B2623] px-3 py-1.5 font-mono-code text-xs font-semibold shadow-[2px_2px_0_#2B2623] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D93848] ${
+              soundMuted
+                ? "bg-[#FDF3D0] text-[#2B2623]"
+                : "bg-[#2B2623] text-[#FFF8E1]"
+            }`}
           >
             {soundMuted ? (
               <VolumeX className="h-3.5 w-3.5 text-[#D93848]" aria-hidden="true" />
             ) : (
-              <Volume2 className="h-3.5 w-3.5 text-[#2B2623]" aria-hidden="true" />
+              <Volume2 className="h-3.5 w-3.5 text-[#F4C95D]" aria-hidden="true" />
             )}
             <span>[{soundMuted ? t.soundMuted : t.soundReady}]</span>
           </button>

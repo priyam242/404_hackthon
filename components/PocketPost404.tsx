@@ -10,10 +10,14 @@ import {
   Home,
   MailWarning,
   Search,
+  Sparkles,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { usePostOffice } from "./PostOfficeProvider";
 import { PostmasterChip, type ChipMood } from "./PostmasterChip";
 import { LostEnvelopeStage } from "./LostEnvelopeStage";
+import { CorkboardGuestbook } from "./CorkboardGuestbook";
 import { SecretBrassDrawer } from "./SecretBrassDrawer";
 import { guessIntendedRoute, searchRoutes } from "@/lib/fuzzyMatch";
 import {
@@ -27,7 +31,7 @@ import {
 export function PocketPost404() {
   const rawPathname = usePathname();
   const router = useRouter();
-  const { locale, t } = usePostOffice();
+  const { locale, soundMuted, toggleSound, t } = usePostOffice();
 
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
@@ -235,11 +239,11 @@ export function PocketPost404() {
               />
             </div>
 
-            {/* S02 3-Step Interactive Dead-Letter Toy Stage */}
+            {/* S02 3-Step Interactive Dead-Letter Toy Stage + Cozy Desk Dispatch Strip */}
             <section
               data-stage="s02-postmaster-chip-slot"
               aria-label={t.s02SlotTitle}
-              className="lg:col-span-7"
+              className="flex flex-col justify-between gap-4 lg:col-span-7"
             >
               <LostEnvelopeStage
                 locale={locale}
@@ -251,6 +255,44 @@ export function PocketPost404() {
                 onMoodChange={setChipMood}
                 onTicketPunched={handleTicketPunched}
               />
+
+              {/* Desk Dispatch Corner Strip for Visual Balance & Quick Foley Toggle */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[#2B2623]/30 bg-[#FDF3D0] px-4 py-3 shadow-[2px_2px_0_#2B2623]">
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex items-center gap-1.5 font-mono-code text-[11px] font-bold tracking-wider text-[#D93848] uppercase">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t.deskStripTitle}</span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[#594F49]">
+                    {t.deskStripTip}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    aria-pressed={!soundMuted}
+                    className={`tactile-btn inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md border-2 border-[#2B2623] px-3 py-1.5 font-mono-code text-[11px] font-bold shadow-[2px_2px_0_#2B2623] ${
+                      soundMuted
+                        ? "bg-[#FFF8E1] text-[#2B2623]"
+                        : "bg-[#2B2623] text-[#F4C95D]"
+                    }`}
+                  >
+                    {soundMuted ? (
+                      <VolumeX className="h-3.5 w-3.5 text-[#D93848]" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5 text-[#F4C95D]" aria-hidden="true" />
+                    )}
+                    <span>
+                      {soundMuted ? t.deskStripEnableSound : t.deskStripSoundActive}
+                    </span>
+                  </button>
+                  <span className="font-mono-code text-[10px] font-semibold tracking-wider text-[#594F49]">
+                    {t.deskStripPostmark}
+                  </span>
+                </div>
+              </div>
             </section>
           </div>
         </div>
@@ -365,6 +407,9 @@ export function PocketPost404() {
           </div>
         </div>
       </section>
+
+      {/* Bonus #01 Live Corkboard Guestbook of the Lost */}
+      <CorkboardGuestbook locale={locale} currentPath={pathname} />
 
       {/* Bonus Secret Midnight Brass Drawer */}
       <SecretBrassDrawer
