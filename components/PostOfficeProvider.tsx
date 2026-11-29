@@ -21,11 +21,32 @@ interface PostOfficeContextValue {
 
 const PostOfficeContext = createContext<PostOfficeContextValue | null>(null);
 
+const LOCALE_STORAGE_KEY = "pipal_stamp_locale_v1";
+
 export function PostOfficeProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>("en");
   const [soundMuted, setSoundMuted] = useState<boolean>(true);
 
+  const setLocale = (nextLocale: Locale) => {
+    setLocaleState(nextLocale);
+    try {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
+      }
+    } catch {
+      // ignore storage failure
+    }
+  };
+
   useEffect(() => {
+    try {
+      const savedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (savedLocale === "en" || savedLocale === "hi" || savedLocale === "gu") {
+        setLocaleState(savedLocale);
+      }
+    } catch {
+      // ignore storage failure
+    }
     const initialMuted = readStoredSoundMuted();
     setSoundMuted(initialMuted);
     setSoundEnabled(!initialMuted);

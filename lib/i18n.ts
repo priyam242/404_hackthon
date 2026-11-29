@@ -10,6 +10,9 @@ export interface Dictionary {
   counterStatus: string;
   // 404 Page
   stampBadge: string;
+  httpStatusLine: string;
+  postOfficeTag: string;
+  matchLabel: string;
   returnedLabel: string;
   toLabel: string;
   headline: string;
@@ -56,6 +59,9 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     offlineBadge: "Offline Post Mode — Carrier Pigeon Active",
     counterStatus: "POCKET POST DESK OPEN",
     stampBadge: "404 • ADDRESS MISSING",
+    httpStatusLine: "HTTP STATUS: 404 NOT FOUND • DESK PPL-404",
+    postOfficeTag: "PIPAL LANE POST",
+    matchLabel: "match",
     returnedLabel: "RETURNED TO SENDER — PIPAL LANE",
     toLabel: "Addressed To:",
     headline: "This street isn't on Pipal Lane.",
@@ -98,10 +104,13 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     offlineBadge: "ऑफ़लाइन डाक मोड — संदेशवाहक कबूतर सक्रिय",
     counterStatus: "डाक डेस्क खुला है",
     stampBadge: "404 • पता अनुपलब्ध",
+    httpStatusLine: "HTTP स्थिति: 404 नहीं मिला • डेस्क PPL-404",
+    postOfficeTag: "पीपल लेन डाकघर",
+    matchLabel: "मिलान",
     returnedLabel: "प्रेषक को वापस — पीपल लेन",
     toLabel: "लिखा पता:",
     headline: "यह गली पीपल लेन में नहीं मिली।",
-    body: "हमारे डाक बाबू ने हर खाना दो बार जाँचा, पर यह पता पीपल एंड स्टाम्प की बही में दर्ज नहीं है। आपका लिफाफा बारिश में खोने के बजाय सुरक्षित काउंटर 404 पर लौट आया है।",
+    body: "हमारे डाक बाबू ने हर खाना दो बार जाँचा, पर यह पता पीपल और स्टाम्प की बही में दर्ज नहीं है। आपका लिफ़ाफ़ा बारिश में खोने के बजाय सुरक्षित काउंटर 404 पर लौट आया है।",
     forwardingLabel: "पेंसिल से सुझाया गया सही पता",
     forwardingHint: "हमारी बही से सबसे मिलता-जुलता रास्ता:",
     noGuessHint: "कोई सीधा मिलान नहीं मिला — नीचे दी सूची देखें या मुख्य डाकघर लौटें।",
@@ -140,10 +149,13 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     offlineBadge: "ઑફલાઇન પોસ્ટ મોડ — સંદેશવાહક કબૂતર સક્રિય",
     counterStatus: "પોસ્ટ ડેસ્ક ખુલ્લું છે",
     stampBadge: "404 • સરનામું અજાણ્યું",
+    httpStatusLine: "HTTP સ્થિતિ: 404 મળ્યું નથી • ડેસ્ક PPL-404",
+    postOfficeTag: "પીપળ લેન પોસ્ટ",
+    matchLabel: "મેળ",
     returnedLabel: "મોકલનારને પરત — પીપળ લેન",
     toLabel: "લખેલું સરનામું:",
     headline: "આ શેરી પીપળ લેન પર મળી નથી.",
-    body: "અમારા ટપાલ કારકુને દરેક ખાનું બે વાર તપાસ્યું, પરંતુ આ સરનામું અમારી નોંધવહીમાં નથી. તમારું કવર ખોવાઈ જવાને બદલે સલામત રીતે કાઉન્ટર 404 પર પાછું આવ્યું છે.",
+    body: "અમારા ટપાલ કારકુને દરેક ખાનું બે વાર તપાસ્યું, પરંતુ આ સરનામું પીપળ અને સ્ટેમ્પની નોંધવહીમાં નથી. તમારું કવર ખોવાઈ જવાને બદલે સલામત રીતે કાઉન્ટર 404 પર પાછું આવ્યું છે.",
     forwardingLabel: "પેન્સિલથી સૂચવેલો નજીકનો માર્ગ",
     forwardingHint: "અમારી નોંધવહી મુજબ સૌથી નજીકનું સરનામું:",
     noGuessHint: "કોઈ સીધો મેળ મળ્યો નથી — નીચેની સૂચિ જુઓ અથવા મુખ્ય પોસ્ટ ઓફિસ પર જાઓ.",

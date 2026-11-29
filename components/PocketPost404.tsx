@@ -140,8 +140,8 @@ export function PocketPost404() {
                 <MailWarning className="h-3.5 w-3.5 text-[#D93848]" aria-hidden="true" />
                 <span>{t.returnedLabel}</span>
               </div>
-              <p className="font-mono-code text-xs text-[#594F49]">
-                HTTP STATUS: <strong className="text-[#B52635]">404 NOT FOUND</strong> • DESK PPL-404
+              <p className="font-mono-code text-xs font-semibold text-[#594F49]">
+                {t.httpStatusLine}
               </p>
             </div>
 
@@ -170,7 +170,7 @@ export function PocketPost404() {
                     {t.stampBadge}
                   </div>
                   <div className="font-mono-code text-[10px] text-[#FFF8E1]/90">
-                    PIPAL LANE POST
+                    {t.postOfficeTag}
                   </div>
                 </div>
               </div>
@@ -320,7 +320,7 @@ export function PocketPost404() {
                     {suggestion.route.code}
                   </span>
                   <span className="font-mono-code rounded bg-[#D93848]/15 px-2 py-0.5 text-[11px] font-bold text-[#B52635]">
-                    {Math.round(suggestion.score * 100)}% match
+                    {Math.round(suggestion.score * 100)}% {t.matchLabel}
                   </span>
                 </div>
                 <p className="font-hand mt-1 text-2xl font-bold text-[#2B2623]">
