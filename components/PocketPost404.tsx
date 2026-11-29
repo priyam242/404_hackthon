@@ -230,7 +230,8 @@ export function PocketPost404() {
               {/* Postmaster Chip SVG Mascot + Cursor Tracking + Visit 1/2/3+ Memory */}
               <PostmasterChip
                 locale={locale}
-                visitCount={mounted ? memory.visitCount : 1}
+                mounted={mounted}
+                visitCount={mounted ? memory.visitCount : 0}
                 previousPath={mounted ? memory.previousPath : null}
                 mood={chipMood}
                 drawerUnlocked={mounted ? memory.drawerUnlocked : false}

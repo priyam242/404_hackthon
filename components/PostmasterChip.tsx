@@ -13,6 +13,7 @@ export type ChipMood =
 
 interface PostmasterChipProps {
   locale: Locale;
+  mounted?: boolean;
   visitCount: number;
   previousPath: string | null;
   mood: ChipMood;
@@ -32,6 +33,7 @@ const CHIP_COPY: Record<
     secretHintUnlocked: string;
     previousSawLabel: string;
     lines: {
+      checking: string;
       visit1: string;
       visit2: string;
       visit3: string;
@@ -48,6 +50,7 @@ const CHIP_COPY: Record<
     secretHintUnlocked: "Brass Drawer Unlocked",
     previousSawLabel: "Last stamped near",
     lines: {
+      checking: "Checking Pipal Lane parcel ledger...",
       visit1:
         "Welcome to Counter 404! Break the wax seal, stamp your misrouted letter, and slide it home.",
       visit2:
@@ -67,6 +70,7 @@ const CHIP_COPY: Record<
     secretHintUnlocked: "पीतल दराज़ खुली",
     previousSawLabel: "पिछली मुहर का पता",
     lines: {
+      checking: "पीपल लेन की बही देखी जा रही है...",
       visit1:
         "काउंटर 404 में स्वागत है! मोहर तोड़ें, डाक टिकट लगाएँ और चिट्ठी को बचाव शूट में डालें।",
       visit2:
@@ -86,6 +90,7 @@ const CHIP_COPY: Record<
     secretHintUnlocked: "પિત્તળ ખાનું ખૂલ્યું",
     previousSawLabel: "છેલ્લે દેખાયા",
     lines: {
+      checking: "પીપળ લેનનો ચોપડો તપાસી રહ્યા છીએ...",
       visit1:
         "કાઉન્ટર 404 પર સ્વાગત છે! મીણની સીલ તોડો, સ્ટેમ્પ લગાવો અને પરબીડિયું બચાવ શૂટમાં સરકાવો.",
       visit2:
@@ -100,6 +105,7 @@ const CHIP_COPY: Record<
 
 export function PostmasterChip({
   locale,
+  mounted = true,
   visitCount,
   previousPath,
   mood,
@@ -112,36 +118,29 @@ export function PostmasterChip({
   const rafRef = useRef<number | null>(null);
   const latestPointRef = useRef<{ x: number; y: number } | null>(null);
   const [pupilOffset, setPupilOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [reducedOrTouch, setReducedOrTouch] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const checkCapabilities = () => {
       const prefersReduced =
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const coarsePointer =
-        typeof window !== "undefined" &&
-        window.matchMedia("(pointer: coarse)").matches;
-      const disableTracking = prefersReduced || coarsePointer;
-      setReducedOrTouch(disableTracking);
-      if (disableTracking) {
+      setReducedMotion(prefersReduced);
+      if (prefersReduced) {
         setPupilOffset({ x: 0, y: 0 });
       }
     };
 
     checkCapabilities();
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const pointerMq = window.matchMedia("(pointer: coarse)");
     motionMq.addEventListener("change", checkCapabilities);
-    pointerMq.addEventListener("change", checkCapabilities);
     return () => {
       motionMq.removeEventListener("change", checkCapabilities);
-      pointerMq.removeEventListener("change", checkCapabilities);
     };
   }, []);
 
   useEffect(() => {
-    if (reducedOrTouch) return;
+    if (reducedMotion) return;
 
     const updatePupils = () => {
       rafRef.current = null;
@@ -163,32 +162,36 @@ export function PostmasterChip({
         return;
       }
 
-      const maxTravel = 3.2;
-      const scale = Math.min(1, distance / 140) * maxTravel;
+      const maxTravelX = 6.5;
+      const maxTravelY = 4.5;
+      const norm = Math.min(1, distance / 130);
       setPupilOffset({
-        x: Number(((dx / distance) * scale).toFixed(2)),
-        y: Number(((dy / distance) * scale).toFixed(2)),
+        x: Number(((dx / distance) * norm * maxTravelX).toFixed(2)),
+        y: Number(((dy / distance) * norm * maxTravelY).toFixed(2)),
       });
     };
 
-    const handleMouseMove = (event: MouseEvent) => {
+    const handlePointerTrack = (event: { clientX: number; clientY: number }) => {
       latestPointRef.current = { x: event.clientX, y: event.clientY };
       if (rafRef.current === null) {
         rafRef.current = window.requestAnimationFrame(updatePupils);
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("pointermove", handlePointerTrack, { passive: true });
+    window.addEventListener("mousemove", handlePointerTrack, { passive: true });
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("pointermove", handlePointerTrack);
+      window.removeEventListener("mousemove", handlePointerTrack);
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
       }
     };
-  }, [reducedOrTouch]);
+  }, [reducedMotion]);
 
-  const effectiveMood: ChipMood =
-    mood === "delighted-stamp"
+  const effectiveMood: ChipMood = !mounted
+    ? "curious"
+    : mood === "delighted-stamp"
       ? "delighted-stamp"
       : visitCount >= 3
         ? "proud-deputy"
@@ -196,17 +199,21 @@ export function PostmasterChip({
           ? "shocked-repeat-visitor"
           : mood;
 
-  let speechText = copy.lines.visit1;
-  if (effectiveMood === "delighted-stamp") {
-    speechText = copy.lines.stamped;
-  } else if (visitCount >= 3) {
-    speechText = copy.lines.visit3;
-  } else if (visitCount === 2) {
-    speechText = copy.lines.visit2;
+  let speechText = copy.lines.checking;
+  if (mounted) {
+    if (effectiveMood === "delighted-stamp") {
+      speechText = copy.lines.stamped;
+    } else if (visitCount >= 3) {
+      speechText = copy.lines.visit3;
+    } else if (visitCount === 2) {
+      speechText = copy.lines.visit2;
+    } else {
+      speechText = copy.lines.visit1;
+    }
   }
 
-  const odometerValue = formatOdometer(visitCount || 1);
-  const isDeputy = visitCount >= 3;
+  const odometerValue = mounted ? formatOdometer(visitCount || 1) : "---";
+  const isDeputy = mounted && visitCount >= 3;
   const isShocked = effectiveMood === "shocked-repeat-visitor";
   const isDelighted = effectiveMood === "delighted-stamp";
 
@@ -312,44 +319,44 @@ export function PostmasterChip({
             {/* Sparrow Head */}
             <circle cx="110" cy="66" r="34" fill="#B58863" stroke="#2B2623" strokeWidth="2.6" />
             {/* Rosy Cheeks */}
-            <ellipse cx="83" cy="76" rx="6" ry="3.5" fill="#D93848" opacity={isDelighted ? "0.55" : "0.32"} />
-            <ellipse cx="137" cy="76" rx="6" ry="3.5" fill="#D93848" opacity={isDelighted ? "0.55" : "0.32"} />
+            <ellipse cx="83" cy="79" rx="6" ry="3.5" fill="#D93848" opacity={isDelighted ? "0.55" : "0.32"} />
+            <ellipse cx="137" cy="79" rx="6" ry="3.5" fill="#D93848" opacity={isDelighted ? "0.55" : "0.32"} />
 
-            {/* Bespectacled Round Brass Glasses */}
-            <line x1="103" y1="67" x2="117" y2="67" stroke="#2B2623" strokeWidth="2.6" />
-            <circle cx="91" cy="67" r="12" fill="#FFF8E1" stroke="#2B2623" strokeWidth="2.6" />
-            <circle cx="129" cy="67" r="12" fill="#FFF8E1" stroke="#2B2623" strokeWidth="2.6" />
+            {/* Bespectacled Round Brass Glasses (generous sclera room for +/-6.5px X, +/-4.5px Y pupil travel) */}
+            <line x1="102.5" y1="67" x2="117.5" y2="67" stroke="#2B2623" strokeWidth="2.6" />
+            <circle cx="89" cy="67" r="13.5" fill="#FFF8E1" stroke="#2B2623" strokeWidth="2.6" />
+            <circle cx="131" cy="67" r="13.5" fill="#FFF8E1" stroke="#2B2623" strokeWidth="2.6" />
 
             {/* Left & Right Tracking Pupils / Expressions */}
             {isDelighted ? (
               <>
-                <path d="M85 68 Q91 61 97 68" fill="none" stroke="#2B2623" strokeWidth="2.8" strokeLinecap="round" />
-                <path d="M123 68 Q129 61 135 68" fill="none" stroke="#2B2623" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M82 68 Q89 60 96 68" fill="none" stroke="#2B2623" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M124 68 Q131 60 138 68" fill="none" stroke="#2B2623" strokeWidth="2.8" strokeLinecap="round" />
               </>
             ) : (
               <>
                 <circle
-                  cx={91 + pupilOffset.x}
+                  cx={89 + pupilOffset.x}
                   cy={67 + pupilOffset.y}
-                  r={isShocked ? 3.2 : 4.5}
+                  r={isShocked ? 3.8 : 4.8}
                   fill="#2B2623"
                 />
                 <circle
-                  cx={92.5 + pupilOffset.x}
-                  cy={65 + pupilOffset.y}
-                  r="1.4"
+                  cx={90.7 + pupilOffset.x}
+                  cy={65.2 + pupilOffset.y}
+                  r="1.7"
                   fill="#FFF8E1"
                 />
                 <circle
-                  cx={129 + pupilOffset.x}
+                  cx={131 + pupilOffset.x}
                   cy={67 + pupilOffset.y}
-                  r={isShocked ? 3.2 : 4.5}
+                  r={isShocked ? 3.8 : 4.8}
                   fill="#2B2623"
                 />
                 <circle
-                  cx={130.5 + pupilOffset.x}
-                  cy={65 + pupilOffset.y}
-                  r="1.4"
+                  cx={132.7 + pupilOffset.x}
+                  cy={65.2 + pupilOffset.y}
+                  r="1.7"
                   fill="#FFF8E1"
                 />
               </>
@@ -358,8 +365,8 @@ export function PostmasterChip({
             {/* Raised Shocked Eyebrows for Visit #2 */}
             {isShocked && (
               <>
-                <path d="M81 51 Q91 46 99 51" fill="none" stroke="#2B2623" strokeWidth="2.2" strokeLinecap="round" />
-                <path d="M121 51 Q129 46 139 51" fill="none" stroke="#2B2623" strokeWidth="2.2" strokeLinecap="round" />
+                <path d="M79 49 Q89 43 97 49" fill="none" stroke="#2B2623" strokeWidth="2.2" strokeLinecap="round" />
+                <path d="M123 49 Q131 43 141 49" fill="none" stroke="#2B2623" strokeWidth="2.2" strokeLinecap="round" />
               </>
             )}
 

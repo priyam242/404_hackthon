@@ -86,17 +86,36 @@ function getClientIp(request: Request): string {
   return request.headers.get("x-real-ip")?.trim() || "local";
 }
 
+function isInternalTestAuthor(author: string): boolean {
+  return /s04\s*bench|playwright/i.test(author);
+}
+
+function cleanPostcards(rows: PostcardRecord[]): PostcardRecord[] {
+  const seen = new Set<string>();
+  const cleaned: PostcardRecord[] = [];
+  for (const row of rows) {
+    if (!row || typeof row.author !== "string" || typeof row.message !== "string") continue;
+    if (isInternalTestAuthor(row.author)) continue;
+    const dedupeKey = `${row.author.trim().toLowerCase()}\0${row.message.trim().toLowerCase()}`;
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+    cleaned.push(row);
+    if (cleaned.length >= 18) break;
+  }
+  return cleaned;
+}
+
 export async function GET() {
   const cfg = getSupabaseConfig();
   if (!cfg) {
     return NextResponse.json(
-      { postcards: fallbackStore.slice(0, 18), source: "fallback" },
+      { postcards: cleanPostcards(fallbackStore), source: "fallback" },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
 
   try {
-    const endpoint = `${cfg.url}/rest/v1/postcards?select=id,author,message,broken_path,stamp_style,created_at&order=created_at.desc&limit=18`;
+    const endpoint = `${cfg.url}/rest/v1/postcards?select=id,author,message,broken_path,stamp_style,created_at&order=created_at.desc&limit=36`;
     const res = await fetch(endpoint, {
       method: "GET",
       headers: {
@@ -109,22 +128,34 @@ export async function GET() {
 
     if (!res.ok) {
       return NextResponse.json(
-        { postcards: fallbackStore.slice(0, 18), source: "fallback" },
+        { postcards: cleanPostcards(fallbackStore), source: "fallback" },
         { status: 200, headers: { "Cache-Control": "no-store" } },
       );
     }
 
     const rows = (await res.json()) as PostcardRecord[];
     return NextResponse.json(
-      { postcards: Array.isArray(rows) ? rows : [], source: "supabase" },
+      { postcards: Array.isArray(rows) ? cleanPostcards(rows) : [], source: "supabase" },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   } catch {
     return NextResponse.json(
-      { postcards: fallbackStore.slice(0, 18), source: "fallback" },
+      { postcards: cleanPostcards(fallbackStore), source: "fallback" },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
+}
+
+function isDuplicateSubmission(
+  latest: PostcardRecord | undefined,
+  author: string,
+  message: string,
+): latest is PostcardRecord {
+  if (!latest) return false;
+  return (
+    latest.author.trim().toLowerCase() === author.toLowerCase() &&
+    latest.message.trim().toLowerCase() === message.toLowerCase()
+  );
 }
 
 export async function POST(request: Request) {
@@ -178,6 +209,12 @@ export async function POST(request: Request) {
 
   const cfg = getSupabaseConfig();
   if (!cfg) {
+    if (isDuplicateSubmission(fallbackStore[0], author, message)) {
+      return NextResponse.json(
+        { postcard: fallbackStore[0], deduplicated: true, source: "fallback" },
+        { status: 200 },
+      );
+    }
     const localCard: PostcardRecord = {
       id: `local-${now}`,
       author,
@@ -195,6 +232,29 @@ export async function POST(request: Request) {
   }
 
   try {
+    // Check latest row to prevent duplicate consecutive identical submissions
+    const latestRes = await fetch(
+      `${cfg.url}/rest/v1/postcards?select=id,author,message,broken_path,stamp_style,created_at&order=created_at.desc&limit=1`,
+      {
+        method: "GET",
+        headers: {
+          apikey: cfg.key,
+          Authorization: `Bearer ${cfg.key}`,
+          Accept: "application/json",
+        },
+        cache: "no-store",
+      },
+    );
+    if (latestRes.ok) {
+      const latestRows = (await latestRes.json()) as PostcardRecord[];
+      if (Array.isArray(latestRows) && isDuplicateSubmission(latestRows[0], author, message)) {
+        return NextResponse.json(
+          { postcard: latestRows[0], deduplicated: true, source: "supabase" },
+          { status: 200 },
+        );
+      }
+    }
+
     const endpoint = `${cfg.url}/rest/v1/postcards`;
     const res = await fetch(endpoint, {
       method: "POST",
@@ -214,6 +274,12 @@ export async function POST(request: Request) {
     });
 
     if (!res.ok) {
+      if (isDuplicateSubmission(fallbackStore[0], author, message)) {
+        return NextResponse.json(
+          { postcard: fallbackStore[0], deduplicated: true, source: "fallback" },
+          { status: 200 },
+        );
+      }
       const localCard: PostcardRecord = {
         id: `local-${now}`,
         author,
@@ -243,6 +309,12 @@ export async function POST(request: Request) {
       { status: 201 },
     );
   } catch {
+    if (isDuplicateSubmission(fallbackStore[0], author, message)) {
+      return NextResponse.json(
+        { postcard: fallbackStore[0], deduplicated: true, source: "fallback" },
+        { status: 200 },
+      );
+    }
     const localCard: PostcardRecord = {
       id: `local-${now}`,
       author,

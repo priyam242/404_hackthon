@@ -256,7 +256,9 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
       }
 
       if (data.postcard) {
-        setPostcards((prev) => [data.postcard!, ...prev].slice(0, 18));
+        setPostcards((prev) =>
+          [data.postcard!, ...prev.filter((item) => item.id !== data.postcard!.id)].slice(0, 18),
+        );
       }
       if (data.source) {
         setSource(data.source);

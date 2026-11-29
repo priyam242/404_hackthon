@@ -160,3 +160,9 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+*:focus-visible {
+  outline: 3px solid #D93848 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(217, 56, 72, 0.22) !important;
+}
