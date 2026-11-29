@@ -28,6 +28,9 @@ export function PostOfficeProvider({ children }: { children: React.ReactNode }) 
   const [soundMuted, setSoundMuted] = useState<boolean>(true);
 
   const setLocale = (nextLocale: Locale) => {
+    if (locale !== nextLocale) {
+      playSoundEffect("flip");
+    }
     setLocaleState(nextLocale);
     try {
       if (typeof window !== "undefined") {

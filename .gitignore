@@ -9,3 +9,5 @@ next-env.d.ts
 !.env.example
 output.txt
 demo-pipal-stamp-404.mp4
+*.mp4
+*.webm
