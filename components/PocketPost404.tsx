@@ -231,6 +231,7 @@ export function PocketPost404() {
               <PostmasterChip
                 locale={locale}
                 mounted={mounted}
+                pathname={mounted ? pathname : "/..."}
                 visitCount={mounted ? memory.visitCount : 0}
                 previousPath={mounted ? memory.previousPath : null}
                 mood={chipMood}

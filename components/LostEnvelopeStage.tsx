@@ -4,13 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/lib/routes";
 import {
-  generateInspectorExcuse,
   hashPathname,
   saveCancellationTicket,
   type CancellationTicket,
   type StampKind,
   type VisitorMemory,
 } from "@/lib/visitorMemory";
+import { inspectMisroutedParcel } from "@/lib/proceduralInspector";
 import type { ChipMood } from "@/components/PostmasterChip";
 import { ArrowRight, CheckCircle2, Home, MailOpen, RotateCcw, Stamp, Ticket } from "lucide-react";
 
@@ -178,7 +178,13 @@ export function LostEnvelopeStage({
   const shakeTimerRef = useRef<number | null>(null);
 
   const safePath = mounted ? pathname : "/...";
-  const excuse = generateInspectorExcuse(safePath, locale);
+  const excuse = inspectMisroutedParcel(safePath, locale);
+  const depthLabel =
+    locale === "hi"
+      ? `${excuse.depth} स्तर`
+      : locale === "gu"
+        ? `${excuse.depth} સ્તર`
+        : `${excuse.depth} Floor${excuse.depth === 1 ? "" : "s"}`;
 
   // Reset stage cleanly if client pathname changes within SPA navigation
   useEffect(() => {
@@ -371,13 +377,27 @@ export function LostEnvelopeStage({
               </button>
             </div>
           ) : (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
                 <span className="font-mono-code font-bold uppercase tracking-wider text-[#B52635]">
                   {copy.inspectorSlipLabel} • {excuse.slipNumber}
                 </span>
                 <span className="font-medium text-[#594F49]">{excuse.headline}</span>
               </div>
+              {mounted && (
+                <div
+                  data-testid="procedural-telemetry-strip"
+                  className="flex flex-wrap items-center gap-1.5 rounded border border-[#2B2623]/20 bg-[#FDF3D0] px-2.5 py-1.5 font-mono-code text-[10px] font-bold text-[#2B2623]"
+                >
+                  <span className="rounded bg-[#2B2623] px-1.5 py-0.5 text-[#F4C95D]">
+                    {depthLabel}
+                  </span>
+                  <span className="rounded border border-[#2B2623]/25 bg-[#FFF8E1] px-1.5 py-0.5 text-[#B52635]">
+                    {excuse.weightGrams}g • {excuse.zoneCode}
+                  </span>
+                  <span className="text-[#594F49]">{excuse.breadcrumb}</span>
+                </div>
+              )}
               <p className="font-hand text-xl leading-snug text-[#2B2623]">
                 {excuse.note}
               </p>

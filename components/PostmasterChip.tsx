@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/routes";
 import { formatOdometer } from "@/lib/visitorMemory";
-import { Award, KeyRound } from "lucide-react";
+import {
+  getLocalDutyShift,
+  getProceduralChipSpeech,
+  inspectMisroutedParcel,
+} from "@/lib/proceduralInspector";
+import { Award, Clock, KeyRound } from "lucide-react";
 
 export type ChipMood =
   | "curious"
@@ -14,6 +19,7 @@ export type ChipMood =
 interface PostmasterChipProps {
   locale: Locale;
   mounted?: boolean;
+  pathname?: string;
   visitCount: number;
   previousPath: string | null;
   mood: ChipMood;
@@ -43,7 +49,7 @@ const CHIP_COPY: Record<
 > = {
   en: {
     name: "Postmaster Chip",
-    role: "Night-Shift Sparrow, Counter 404",
+    role: "Sorting Sparrow, Counter 404",
     deputyBadge: "Honorary Deputy Postmaster",
     odometerLabel: "LOST PARCEL",
     capButtonLabel: "Tap Postmaster Chip's strawberry cap",
@@ -63,7 +69,7 @@ const CHIP_COPY: Record<
   },
   hi: {
     name: "पोस्टमास्टर चिप",
-    role: "नाइट-शिफ्ट गौरैया, काउंटर 404",
+    role: "छँटाई गौरैया, काउंटर 404",
     deputyBadge: "मानद डिप्टी पोस्टमास्टर",
     odometerLabel: "गुम पार्सल",
     capButtonLabel: "पोस्टमास्टर चिप की टोपी पर टैप करें",
@@ -83,7 +89,7 @@ const CHIP_COPY: Record<
   },
   gu: {
     name: "પોસ્ટમાસ્ટર ચિપ",
-    role: "નાઇટ-શિફ્ટ ચકલી, કાઉન્ટર 404",
+    role: "છંટણી ચકલી, કાઉન્ટર 404",
     deputyBadge: "માનદ ડેપ્યુટી પોસ્ટમાસ્ટર",
     odometerLabel: "ખોવાયેલ પાર્સલ",
     capButtonLabel: "પોસ્ટમાસ્ટર ચિપની ટોપી પર ટૅપ કરો",
@@ -106,6 +112,7 @@ const CHIP_COPY: Record<
 export function PostmasterChip({
   locale,
   mounted = true,
+  pathname = "/...",
   visitCount,
   previousPath,
   mood,
@@ -119,6 +126,11 @@ export function PostmasterChip({
   const latestPointRef = useRef<{ x: number; y: number } | null>(null);
   const [pupilOffset, setPupilOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [dutyHour, setDutyHour] = useState<number | null>(null);
+
+  useEffect(() => {
+    setDutyHour(new Date().getHours());
+  }, []);
 
   useEffect(() => {
     const checkCapabilities = () => {
@@ -199,17 +211,17 @@ export function PostmasterChip({
           ? "shocked-repeat-visitor"
           : mood;
 
+  const telemetry = inspectMisroutedParcel(mounted ? pathname : "/...", locale);
+  const shiftInfo = dutyHour !== null ? getLocalDutyShift(dutyHour, locale) : null;
+
   let speechText = copy.lines.checking;
   if (mounted) {
-    if (effectiveMood === "delighted-stamp") {
-      speechText = copy.lines.stamped;
-    } else if (visitCount >= 3) {
-      speechText = copy.lines.visit3;
-    } else if (visitCount === 2) {
-      speechText = copy.lines.visit2;
-    } else {
-      speechText = copy.lines.visit1;
-    }
+    speechText = getProceduralChipSpeech({
+      locale,
+      visitCount: visitCount || 1,
+      mood: effectiveMood,
+      telemetry,
+    });
   }
 
   const odometerValue = mounted ? formatOdometer(visitCount || 1) : "---";
@@ -219,11 +231,22 @@ export function PostmasterChip({
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border-2 border-[#2B2623]/25 bg-[#FDF3D0] p-4 shadow-[0_3px_0_rgba(43,38,35,0.12)]">
-      {/* Desk Counter Top Header: Name + Mechanical Brass Odometer */}
+      {/* Desk Counter Top Header: Name + Live Duty Shift + Mechanical Brass Odometer */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2B2623]/15 pb-2.5">
-        <div>
+        <div className="space-y-0.5">
           <p className="font-display text-base font-bold text-[#2B2623]">{copy.name}</p>
           <p className="text-[11px] font-medium text-[#594F49]">{copy.role}</p>
+          {mounted && shiftInfo && (
+            <div className="pt-0.5">
+              <span
+                data-testid="chip-duty-shift"
+                className="font-mono-code inline-flex items-center gap-1 rounded border border-[#9E7316]/50 bg-[#FFF8E1] px-2 py-0.5 text-[10px] font-bold text-[#6E4D08]"
+              >
+                <Clock className="h-3 w-3 text-[#B52635]" aria-hidden="true" />
+                <span>{shiftInfo.label}</span>
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Mechanical Brass Hit-Counter Odometer */}

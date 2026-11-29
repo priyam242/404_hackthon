@@ -86,16 +86,11 @@ function getClientIp(request: Request): string {
   return request.headers.get("x-real-ip")?.trim() || "local";
 }
 
-function isInternalTestAuthor(author: string): boolean {
-  return /s04\s*bench|playwright/i.test(author);
-}
-
 function cleanPostcards(rows: PostcardRecord[]): PostcardRecord[] {
   const seen = new Set<string>();
   const cleaned: PostcardRecord[] = [];
   for (const row of rows) {
     if (!row || typeof row.author !== "string" || typeof row.message !== "string") continue;
-    if (isInternalTestAuthor(row.author)) continue;
     const dedupeKey = `${row.author.trim().toLowerCase()}\0${row.message.trim().toLowerCase()}`;
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
@@ -105,11 +100,21 @@ function cleanPostcards(rows: PostcardRecord[]): PostcardRecord[] {
   return cleaned;
 }
 
+function parseExactCount(contentRange: string | null, fallbackCount: number): number {
+  if (!contentRange) return fallbackCount;
+  const slashIdx = contentRange.lastIndexOf("/");
+  if (slashIdx === -1) return fallbackCount;
+  const rawTotal = contentRange.slice(slashIdx + 1).trim();
+  const parsed = Number.parseInt(rawTotal, 10);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallbackCount;
+}
+
 export async function GET() {
   const cfg = getSupabaseConfig();
   if (!cfg) {
+    const cleaned = cleanPostcards(fallbackStore);
     return NextResponse.json(
-      { postcards: cleanPostcards(fallbackStore), source: "fallback" },
+      { postcards: cleaned, totalCount: cleaned.length, source: "fallback" },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
@@ -122,25 +127,33 @@ export async function GET() {
         apikey: cfg.key,
         Authorization: `Bearer ${cfg.key}`,
         Accept: "application/json",
+        Prefer: "count=exact",
       },
       cache: "no-store",
     });
 
     if (!res.ok) {
+      const cleaned = cleanPostcards(fallbackStore);
       return NextResponse.json(
-        { postcards: cleanPostcards(fallbackStore), source: "fallback" },
+        { postcards: cleaned, totalCount: cleaned.length, source: "fallback" },
         { status: 200, headers: { "Cache-Control": "no-store" } },
       );
     }
 
     const rows = (await res.json()) as PostcardRecord[];
+    const cleaned = Array.isArray(rows) ? cleanPostcards(rows) : [];
+    const totalCount = parseExactCount(
+      res.headers.get("content-range"),
+      Array.isArray(rows) ? rows.length : cleaned.length,
+    );
     return NextResponse.json(
-      { postcards: Array.isArray(rows) ? cleanPostcards(rows) : [], source: "supabase" },
+      { postcards: cleaned, totalCount, source: "supabase" },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   } catch {
+    const cleaned = cleanPostcards(fallbackStore);
     return NextResponse.json(
-      { postcards: cleanPostcards(fallbackStore), source: "fallback" },
+      { postcards: cleaned, totalCount: cleaned.length, source: "fallback" },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }

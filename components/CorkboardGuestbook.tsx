@@ -174,6 +174,7 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
   const copy = BOARD_COPY[locale];
   const [mounted, setMounted] = useState(false);
   const [postcards, setPostcards] = useState<PostcardRecord[]>([]);
+  const [totalCount, setTotalCount] = useState<number | null>(null);
   const [source, setSource] = useState<"supabase" | "fallback">("supabase");
   const [loading, setLoading] = useState(true);
 
@@ -193,10 +194,14 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
       }
       const data = (await res.json()) as {
         postcards?: PostcardRecord[];
+        totalCount?: number;
         source?: "supabase" | "fallback";
       };
       if (Array.isArray(data.postcards)) {
         setPostcards(data.postcards);
+        setTotalCount(
+          typeof data.totalCount === "number" ? data.totalCount : data.postcards.length,
+        );
       }
       if (data.source) {
         setSource(data.source);
@@ -299,6 +304,7 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
         <div className="flex items-center gap-2">
           <span className="font-mono-code rounded border border-[#2B2623]/40 bg-[#FFF8E1] px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#2B2623]">
             {source === "supabase" ? copy.liveLedgersTag : copy.localFallbackTag}
+            {mounted && totalCount !== null ? ` • ${totalCount}` : ""}
           </span>
           <button
             type="button"

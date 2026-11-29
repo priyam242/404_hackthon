@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Compass, MailPlus, Send, Stamp } from "lucide-react";
+import { ArrowRight, Compass, MailPlus, Pin, Send, Stamp, Ticket } from "lucide-react";
 import { usePostOffice } from "@/components/PostOfficeProvider";
 import { SITE_ROUTES } from "@/lib/routes";
+import { readVisitorMemory } from "@/lib/visitorMemory";
+import type { PostcardRecord } from "@/app/api/postcards/route";
 
 const SAMPLE_BROKEN_PATHS = [
   { path: "/moon-cheese", note: "Uncharted lane" },
@@ -16,6 +18,62 @@ const SAMPLE_BROKEN_PATHS = [
 export default function HomePage() {
   const { locale, t } = usePostOffice();
   const [testPath, setTestPath] = useState("/moon-cheese");
+  const [mounted, setMounted] = useState(false);
+  const [liveCount, setLiveCount] = useState<number | null>(null);
+  const [latestPostcard, setLatestPostcard] = useState<PostcardRecord | null>(null);
+  const [visitCount, setVisitCount] = useState(0);
+  const [ticketCount, setTicketCount] = useState(0);
+
+  useEffect(() => {
+    setMounted(true);
+    const mem = readVisitorMemory();
+    setVisitCount(mem.visitCount);
+    setTicketCount(mem.tickets.length);
+
+    let cancelled = false;
+    fetch("/api/postcards", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { postcards?: PostcardRecord[]; totalCount?: number } | null) => {
+        if (cancelled || !data) return;
+        if (Array.isArray(data.postcards)) {
+          setLatestPostcard(data.postcards[0] ?? null);
+          setLiveCount(
+            typeof data.totalCount === "number"
+              ? data.totalCount
+              : data.postcards.length,
+          );
+        }
+      })
+      .catch(() => {
+        // Offline safe
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const liveLabels =
+    locale === "hi"
+      ? {
+          board: "लाइव कॉर्कबोर्ड",
+          detours: "आपकी यात्राएँ",
+          tickets: "टिकट",
+          latest: "ताज़ा पत्र",
+        }
+      : locale === "gu"
+        ? {
+            board: "લાઇવ કોર્કબોર્ડ",
+            detours: "તમારા ફેરા",
+            tickets: "ટિકિટ",
+            latest: "તાજો પત્ર",
+          }
+        : {
+            board: "LIVE CORKBOARD",
+            detours: "YOUR DETOURS",
+            tickets: "TICKETS",
+            latest: "LATEST POSTCARD",
+          };
 
   const handleDispatchTest = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,6 +134,38 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
+          </div>
+
+          {/* Live Synced Counter Telemetry (Supabase Postcards + Local Visitor Memory) */}
+          <div
+            data-testid="home-live-telemetry"
+            className="rounded-xl border-2 border-[#2B2623] bg-[#FDF3D0] p-3.5 shadow-[3px_3px_0_#2B2623]"
+          >
+            <div className="flex flex-wrap items-center gap-2 font-mono-code text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#2B2623]/30 bg-[#FFF8E1] px-2.5 py-1 text-[#B52635]">
+                <Pin className="h-3.5 w-3.5" aria-hidden="true" />
+                {liveLabels.board}: {mounted && liveCount !== null ? liveCount : "—"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#2B2623]/30 bg-[#FFF8E1] px-2.5 py-1 text-[#2B2623]">
+                {liveLabels.detours}: #{mounted ? visitCount : 0}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#2B2623]/30 bg-[#FFF8E1] px-2.5 py-1 text-[#2B2623]">
+                <Ticket className="h-3.5 w-3.5 text-[#D93848]" aria-hidden="true" />
+                {liveLabels.tickets}: {mounted ? ticketCount : 0}
+              </span>
+            </div>
+            {mounted && latestPostcard && (
+              <p className="mt-2 truncate text-xs text-[#594F49]">
+                <span className="font-mono-code font-bold text-[#2B2623] uppercase">
+                  {liveLabels.latest}:{" "}
+                </span>
+                <strong className="text-[#2B2623]">{latestPostcard.author}</strong>{" "}
+                <span className="font-mono-code text-[#B52635]">
+                  ({latestPostcard.broken_path})
+                </span>{" "}
+                — &ldquo;{latestPostcard.message}&rdquo;
+              </p>
+            )}
           </div>
         </div>
 
