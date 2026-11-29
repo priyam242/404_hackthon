@@ -26,8 +26,8 @@ const STORAGE_KEY = "clover_stamp_404_memory_v1";
 const MAX_RECENT_PATHS = 12;
 const MAX_TICKETS = 24;
 
-interface CloverWindow extends Window {
-  __cloverRecordedVisitKeys?: Set<string>;
+interface PostOfficeWindow extends Window {
+  __post404RecordedVisitKeys?: Set<string>;
 }
 
 export const DEFAULT_VISITOR_MEMORY: VisitorMemory = {
@@ -110,19 +110,19 @@ export function recordLostVisit(brokenPath: string): VisitorMemory {
   const current = readVisitorMemory();
 
   if (typeof window !== "undefined") {
-    const cloverWin = window as CloverWindow;
-    if (!cloverWin.__cloverRecordedVisitKeys) {
-      cloverWin.__cloverRecordedVisitKeys = new Set<string>();
+    const postWin = window as PostOfficeWindow;
+    if (!postWin.__post404RecordedVisitKeys) {
+      postWin.__post404RecordedVisitKeys = new Set<string>();
     }
     const timeOrigin =
       typeof performance !== "undefined" && typeof performance.timeOrigin === "number"
         ? Math.round(performance.timeOrigin)
         : 0;
     const visitKey = `${timeOrigin}:${normalized}`;
-    if (cloverWin.__cloverRecordedVisitKeys.has(visitKey)) {
+    if (postWin.__post404RecordedVisitKeys.has(visitKey)) {
       return current;
     }
-    cloverWin.__cloverRecordedVisitKeys.add(visitKey);
+    postWin.__post404RecordedVisitKeys.add(visitKey);
   }
 
   const nextVisitCount = current.visitCount + 1;

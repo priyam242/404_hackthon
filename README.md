@@ -2,6 +2,13 @@
 
 A warm, tactile **Pocket Post Office** built for the **haX.baby 404 Hackathon** — turning every dead-end route into an interactive, multilingual sorting desk powered by **real HTTP `404` status codes**.
 
+### Live Production Links (Vercel)
+
+- **Live Main Post Office:** [https://pipal-stamp-404.vercel.app](https://pipal-stamp-404.vercel.app)
+- **Live Broken Link (Shallow HTTP 404 Test):** [https://pipal-stamp-404.vercel.app/this-does-not-exist](https://pipal-stamp-404.vercel.app/this-does-not-exist)
+- **Live Fuzzy Route Guesser Test:** [https://pipal-stamp-404.vercel.app/archve](https://pipal-stamp-404.vercel.app/archve)
+- **Live Nested Path Test:** [https://pipal-stamp-404.vercel.app/sector-9/chimney/lost-parcel](https://pipal-stamp-404.vercel.app/sector-9/chimney/lost-parcel)
+
 ---
 
 ## 1. Story & World
@@ -18,22 +25,22 @@ A warm, tactile **Pocket Post Office** built for the **haX.baby 404 Hackathon** 
 
 ## 2. True HTTP 404 Verification (Zero SPA `200 OK` Trap)
 
-All unknown shallow and nested paths resolve directly through Next.js App Router [`app/not-found.tsx`](app/not-found.tsx) while preserving genuine **`HTTP/1.1 404 Not Found`** responses and root-relative assets (`/icon.svg`, `/sw.js`, `/_next/static/*`).
+All unknown shallow and nested paths resolve directly through Next.js App Router [`app/not-found.tsx`](app/not-found.tsx) while preserving genuine **`HTTP/2 404` / `HTTP/1.1 404 Not Found`** responses and root-relative assets (`/icon.svg`, `/sw.js`, `/_next/static/*`).
 
-Test locally after starting the production server (`pnpm start` or `node ./node_modules/next/dist/bin/next start -p 3000`):
+Verify directly against live Vercel production:
 
 ```bash
-# Shallow unknown route -> HTTP/1.1 404 Not Found
-curl -I http://127.0.0.1:3000/this-route-does-not-exist
+# Shallow unknown route -> real HTTP 404
+curl -I https://pipal-stamp-404.vercel.app/this-does-not-exist
 
-# Deep nested unknown route -> HTTP/1.1 404 Not Found
-curl -I http://127.0.0.1:3000/sector-9/chimney/lost-parcel
+# Deep nested unknown route -> real HTTP 404
+curl -I https://pipal-stamp-404.vercel.app/sector-9/chimney/lost-parcel
 
-# Working post office counters -> HTTP/1.1 200 OK
-curl -I http://127.0.0.1:3000/
-curl -I http://127.0.0.1:3000/archive
-curl -I http://127.0.0.1:3000/stamps
-curl -I http://127.0.0.1:3000/dispatch
+# Working post office counters -> HTTP 200
+curl -I https://pipal-stamp-404.vercel.app/
+curl -I https://pipal-stamp-404.vercel.app/archive
+curl -I https://pipal-stamp-404.vercel.app/stamps
+curl -I https://pipal-stamp-404.vercel.app/dispatch
 ```
 
 ---
