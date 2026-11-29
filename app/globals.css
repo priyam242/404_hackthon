@@ -71,7 +71,7 @@
 
 .stamp-perforated-badge {
   position: relative;
-  background-color: var(--stamp-ink);
+  background-color: var(--stamp-ink-deep);
   color: #FFF8E1;
   background-image:
     radial-gradient(circle at 6px 0, var(--paper-base) 3.5px, transparent 4px),

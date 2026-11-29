@@ -29,7 +29,7 @@ const SURVIVING_DISPATCHES = [
   {
     id: "DL-1949",
     addressedTo: "/rainy-tuesday-telegram",
-    note: "No matching street on Clover Lane; tucked gently into the dry cedar drawer.",
+    note: "No matching street on Pipal Lane; tucked gently into the dry cedar drawer.",
     status: "HELD FOR PICKUP",
     forwardedTo: "/",
   },
@@ -51,7 +51,7 @@ export default function ArchivePage() {
         <div>
           <span className="font-mono-code inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#D93848] uppercase">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            <span>COUNTER CL-042 • ARCHIVE</span>
+            <span>COUNTER PPL-042 • ARCHIVE</span>
           </span>
           <h1 className="font-display mt-1 text-3xl font-bold text-[#2B2623] sm:text-4xl">
             {heading}

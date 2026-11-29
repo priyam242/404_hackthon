@@ -50,7 +50,7 @@ const BOARD_COPY: Record<Locale, BoardCopy> = {
     stampLabel: "Stamp Ink",
     submitBtn: "Pin to Corkboard",
     submittingBtn: "Pinning...",
-    pinnedSuccess: "Pinned cleanly to the Clover Lane corkboard.",
+    pinnedSuccess: "Pinned cleanly to the Pipal Lane corkboard.",
     loadingNotes: "Collecting pinned postcards from the brass board...",
     emptyBoard: "No postcards pinned yet — be the first traveller to pin one!",
     liveLedgersTag: "LIVE SUPABASE LEDGER",
@@ -62,7 +62,7 @@ const BOARD_COPY: Record<Locale, BoardCopy> = {
     stamps: {
       strawberry: "Strawberry Ink",
       brass: "Brass Seal",
-      clover: "Clover Mint",
+      clover: "Pipal Mint",
     },
     justNow: "just now",
     minsAgo: "m ago",
@@ -80,7 +80,7 @@ const BOARD_COPY: Record<Locale, BoardCopy> = {
     stampLabel: "मुहर का रंग",
     submitBtn: "बोर्ड पर पिन करें",
     submittingBtn: "पिन हो रहा है...",
-    pinnedSuccess: "क्लोवर लेन कॉर्कबोर्ड पर सफलतापूर्वक पिन हो गया।",
+    pinnedSuccess: "पीपल लेन कॉर्कबोर्ड पर सफलतापूर्वक पिन हो गया।",
     loadingNotes: "कॉर्कबोर्ड से ताज़ा पोस्टकार्ड मंगाए जा रहे हैं...",
     emptyBoard: "अभी कोई पोस्टकार्ड नहीं लगा — सबसे पहले अपना संदेश पिन करें!",
     liveLedgersTag: "लाइव सुपाबेस बही",
@@ -92,7 +92,7 @@ const BOARD_COPY: Record<Locale, BoardCopy> = {
     stamps: {
       strawberry: "स्ट्रॉबेरी स्याही",
       brass: "पीतल मुहर",
-      clover: "क्लोवर मिंट",
+      clover: "पीपल मिंट",
     },
     justNow: "अभी-अभी",
     minsAgo: "मि पहले",
@@ -110,7 +110,7 @@ const BOARD_COPY: Record<Locale, BoardCopy> = {
     stampLabel: "સ્ટેમ્પની શાહી",
     submitBtn: "બોર્ડ પર પિન કરો",
     submittingBtn: "પિન થઈ રહ્યું છે...",
-    pinnedSuccess: "ક્લોવર લેન કોર્કબોર્ડ પર સફળતાપૂર્વક પિન થઈ ગયું.",
+    pinnedSuccess: "પીપળ લેન કોર્કબોર્ડ પર સફળતાપૂર્વક પિન થઈ ગયું.",
     loadingNotes: "કોર્કબોર્ડ પરથી તાજા પોસ્ટકાર્ડ લાવી રહ્યા છીએ...",
     emptyBoard: "હજી કોઈ પોસ્ટકાર્ડ નથી — સૌથી પહેલા તમારો સંદેશ પિન કરો!",
     liveLedgersTag: "લાઇવ સુપાબેઝ નોંધ",
@@ -122,7 +122,7 @@ const BOARD_COPY: Record<Locale, BoardCopy> = {
     stamps: {
       strawberry: "સ્ટ્રોબેરી શાહી",
       brass: "પિત્તળ સીલ",
-      clover: "ક્લોવર મિન્ટ",
+      clover: "પીપળ મિન્ટ",
     },
     justNow: "હમણાં જ",
     minsAgo: "મિ પહેલાં",
@@ -284,7 +284,7 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-dashed border-[#2B2623]/20 pb-4">
         <div>
-          <span className="font-mono-code inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#D93848] uppercase">
+          <span className="font-mono-code inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#B52635] uppercase">
             <Pin className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{copy.eyebrow}</span>
           </span>
@@ -374,7 +374,7 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
                     aria-pressed={selected}
                     className={`min-h-[36px] cursor-pointer rounded border-2 px-2 py-1 text-[11px] font-bold transition-colors ${
                       selected
-                        ? "border-[#2B2623] bg-[#D93848] text-[#FFF8E1]"
+                        ? "border-[#2B2623] bg-[#B52635] text-[#FFF8E1]"
                         : "border-[#2B2623]/40 bg-[#FDF3D0] text-[#2B2623] hover:border-[#2B2623]"
                     }`}
                   >
@@ -389,7 +389,7 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
             type="submit"
             disabled={submitting}
             data-testid="guestbook-submit-btn"
-            className="tactile-btn inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-[#2B2623] bg-[#D93848] px-4 py-2 text-sm font-bold text-[#FFF8E1] shadow-[3px_3px_0_#2B2623] hover:bg-[#B52635] disabled:cursor-not-allowed disabled:opacity-65"
+            className="tactile-btn inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-[#2B2623] bg-[#B52635] px-4 py-2 text-sm font-bold text-[#FFF8E1] shadow-[3px_3px_0_#2B2623] hover:bg-[#991E2B] disabled:cursor-not-allowed disabled:opacity-65"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
             <span>{submitting ? copy.submittingBtn : copy.submitBtn}</span>
@@ -412,11 +412,11 @@ export function CorkboardGuestbook({ locale, currentPath }: CorkboardGuestbookPr
 
         <div className="lg:col-span-8">
           {loading && postcards.length === 0 ? (
-            <div className="flex min-h-[210px] items-center justify-center rounded-lg border-2 border-dashed border-[#2B2623]/30 bg-[#FFF8E1]/60 p-6 text-sm text-[#594F49]">
+            <div className="flex min-h-[260px] items-center justify-center rounded-lg border-2 border-dashed border-[#2B2623]/30 bg-[#FFF8E1]/60 p-6 text-sm text-[#594F49]">
               {copy.loadingNotes}
             </div>
           ) : postcards.length === 0 ? (
-            <div className="flex min-h-[210px] items-center justify-center rounded-lg border-2 border-dashed border-[#2B2623]/30 bg-[#FFF8E1]/60 p-6 text-sm text-[#594F49]">
+            <div className="flex min-h-[260px] items-center justify-center rounded-lg border-2 border-dashed border-[#2B2623]/30 bg-[#FFF8E1]/60 p-6 text-sm text-[#594F49]">
               {copy.emptyBoard}
             </div>
           ) : (

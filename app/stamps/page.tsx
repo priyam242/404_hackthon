@@ -10,9 +10,9 @@ const STAMPS = [
   {
     code: "04¢",
     series: "SERIES I • 1924",
-    title: "Four-Leaf Clover Postmark",
+    title: "Sacred Pipal Leaf Postmark",
     caption: "Issued for travellers who wander past the last fencepost.",
-    motif: "clover",
+    motif: "pipal",
   },
   {
     code: "10¢",
@@ -38,18 +38,18 @@ const STAMPS = [
 ] as const;
 
 function StampIllustration({ motif }: { motif: (typeof STAMPS)[number]["motif"] }) {
-  if (motif === "clover") {
+  if (motif === "pipal") {
     return (
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
         <circle cx="36" cy="36" r="28" stroke="#D93848" strokeWidth="2" strokeDasharray="4 3" />
         <path
-          d="M36 33C36 25 30 19 23.5 19C18.5 19 15 23 15 27.5C15 33 20 36 27 35C20 36 15 39 15 44.5C15 49 18.5 53 23.5 53C30 53 36 47 36 39C36 47 42 53 48.5 53C53.5 53 57 49 57 44.5C57 39 52 36 45 35C52 36 57 33 57 27.5C57 23 53.5 19 48.5 19C42 19 36 25 36 33Z"
+          d="M36 14C44.5 22 51 29.5 51 37.5C51 44.8 44.5 49.5 36 49.5C27.5 49.5 21 44.8 21 37.5C21 29.5 27.5 22 36 14Z"
           fill="#FDF3D0"
           stroke="#2B2623"
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
-        <path d="M36 40V58" stroke="#2B2623" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M36 22V56M36 31L44 36M36 39L28 34" stroke="#D93848" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
     );
   }
@@ -112,10 +112,10 @@ export default function StampsPage() {
 
   const ticketsHeading =
     locale === "hi"
-      ? "बचाव शूट से मिले क्लोवर टिकट"
+      ? "बचाव शूट से मिले पीपल टिकट"
       : locale === "gu"
-        ? "બચાવ શૂટમાંથી મળેલી ક્લોવર ટિકિટ"
-        : "Punched Clover Cancellation Tickets";
+        ? "બચાવ શૂટમાંથી મળેલી પીપળ ટિકિટ"
+        : "Punched Pipal Cancellation Tickets";
 
   const emptyTicketsNote =
     locale === "hi"
@@ -130,7 +130,7 @@ export default function StampsPage() {
         <div>
           <span className="font-mono-code inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#D93848] uppercase">
             <Stamp className="h-4 w-4" aria-hidden="true" />
-            <span>COUNTER CL-108 • STAMP CABINET</span>
+            <span>COUNTER PPL-108 • STAMP CABINET</span>
           </span>
           <h1 className="font-display mt-1 text-3xl font-bold text-[#2B2623] sm:text-4xl">
             {heading}
@@ -177,14 +177,14 @@ export default function StampsPage() {
               </div>
 
               <div className="font-mono-code text-[11px] font-semibold tracking-wider text-[#D93848]">
-                CLOVER LANE POSTAL PRESS • STRAWBERRY INK PROOF
+                PIPAL LANE POSTAL PRESS • STRAWBERRY INK PROOF
               </div>
             </div>
           </article>
         ))}
       </div>
 
-      {/* Saved Collectible Clover Cancellation Tickets from Counter 404 */}
+      {/* Saved Collectible Pipal Cancellation Tickets from Counter 404 */}
       <section
         aria-label={ticketsHeading}
         className="mt-10 rounded-xl border-2 border-[#2B2623] bg-[#FDF3D0] p-6 shadow-[4px_4px_0_#2B2623]"

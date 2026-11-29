@@ -25,7 +25,7 @@ export default function DispatchPage() {
         <div>
           <span className="font-mono-code inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#D93848] uppercase">
             <Compass className="h-4 w-4" aria-hidden="true" />
-            <span>COUNTER CL-204 • DISPATCH</span>
+            <span>COUNTER PPL-204 • DISPATCH</span>
           </span>
           <h1 className="font-display mt-1 text-3xl font-bold text-[#2B2623] sm:text-4xl">
             {heading}
@@ -48,14 +48,14 @@ export default function DispatchPage() {
           className="font-mono-code flex items-center gap-2 text-xs font-bold tracking-wider text-[#2B2623] uppercase"
         >
           <Search className="h-4 w-4 text-[#D93848]" aria-hidden="true" />
-          <span>Filter Clover Lane Counters &amp; Parcel Codes</span>
+          <span>Filter Pipal Lane Counters &amp; Parcel Codes</span>
         </label>
         <input
           id="dispatch-lookup-input"
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Try: CL-042, archive, stamp, ledger..."
+          placeholder="Try: PPL-042, archive, stamp, ledger..."
           className="mt-3 min-h-[44px] w-full rounded-lg border-2 border-[#2B2623] bg-[#FFF8E1] px-4 py-2 text-sm font-medium text-[#2B2623] placeholder:text-[#594F49]/75 focus:outline-2 focus:outline-offset-2 focus:outline-[#D93848]"
         />
       </div>
@@ -95,7 +95,7 @@ export default function DispatchPage() {
         ))}
         {matches.length === 0 && (
           <p className="rounded-xl border-2 border-dashed border-[#2B2623]/30 bg-[#FDF3D0] p-6 text-center text-sm text-[#594F49]">
-            No Clover Lane counter matched that search. Try clearing the filter.
+            No Pipal Lane counter matched that search. Try clearing the filter.
           </p>
         )}
       </div>

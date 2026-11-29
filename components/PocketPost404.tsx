@@ -141,7 +141,7 @@ export function PocketPost404() {
                 <span>{t.returnedLabel}</span>
               </div>
               <p className="font-mono-code text-xs text-[#594F49]">
-                HTTP STATUS: <strong className="text-[#D93848]">404 NOT FOUND</strong> • DESK CL-404
+                HTTP STATUS: <strong className="text-[#B52635]">404 NOT FOUND</strong> • DESK PPL-404
               </p>
             </div>
 
@@ -170,7 +170,7 @@ export function PocketPost404() {
                     {t.stampBadge}
                   </div>
                   <div className="font-mono-code text-[10px] text-[#FFF8E1]/90">
-                    CLOVER LANE POST
+                    PIPAL LANE POST
                   </div>
                 </div>
               </div>
@@ -187,7 +187,7 @@ export function PocketPost404() {
                 </span>
                 <p
                   data-testid="broken-pathname"
-                  className="font-hand mt-1 break-all text-3xl font-bold leading-tight text-[#D93848] sm:text-4xl"
+                  className="font-hand mt-1 break-all text-3xl font-bold leading-tight text-[#B52635] sm:text-4xl"
                 >
                   {pathname}
                 </p>
@@ -209,7 +209,7 @@ export function PocketPost404() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/"
-                  className="tactile-btn inline-flex min-h-[46px] items-center gap-2 rounded-lg border-2 border-[#2B2623] bg-[#D93848] px-4 py-2.5 text-sm font-bold text-[#FFF8E1] shadow-[3px_3px_0_#2B2623] hover:bg-[#B52635] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B2623]"
+                  className="tactile-btn inline-flex min-h-[46px] items-center gap-2 rounded-lg border-2 border-[#2B2623] bg-[#B52635] px-4 py-2.5 text-sm font-bold text-[#FFF8E1] shadow-[3px_3px_0_#2B2623] hover:bg-[#991E2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B2623]"
                 >
                   <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t.walkBackPrimary}</span>
@@ -259,7 +259,7 @@ export function PocketPost404() {
               {/* Desk Dispatch Corner Strip for Visual Balance & Quick Foley Toggle */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[#2B2623]/30 bg-[#FDF3D0] px-4 py-3 shadow-[2px_2px_0_#2B2623]">
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex items-center gap-1.5 font-mono-code text-[11px] font-bold tracking-wider text-[#D93848] uppercase">
+                  <div className="flex items-center gap-1.5 font-mono-code text-[11px] font-bold tracking-wider text-[#B52635] uppercase">
                     <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{t.deskStripTitle}</span>
                   </div>
@@ -305,7 +305,7 @@ export function PocketPost404() {
       >
         {/* 1) Smart Pencilled Forwarding Suggestion */}
         <div className="rounded-xl border-2 border-[#2B2623] bg-[#FDF3D0] p-5 shadow-[4px_4px_0_#2B2623] md:col-span-5">
-          <div className="flex items-center gap-2 font-mono-code text-xs font-bold tracking-wider text-[#D93848] uppercase">
+          <div className="flex items-center gap-2 font-mono-code text-xs font-bold tracking-wider text-[#B52635] uppercase">
             <CornerDownRight className="h-4 w-4" aria-hidden="true" />
             <span>{t.forwardingLabel}</span>
           </div>
@@ -381,7 +381,7 @@ export function PocketPost404() {
                   className="tactile-btn group flex min-h-[68px] flex-col justify-between rounded-lg border-2 border-[#2B2623] bg-[#FDF3D0] p-3 hover:bg-[#FFF8E1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D93848]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-code text-xs font-bold text-[#D93848]">
+                    <span className="font-mono-code text-xs font-bold text-[#B52635]">
                       {route.path}
                     </span>
                     <ArrowRight

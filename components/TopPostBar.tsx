@@ -14,9 +14,9 @@ const NAV_ROUTES = [
 ] as const;
 
 const LOCALES: { code: Locale; label: string; aria: string }[] = [
-  { code: "en", label: "EN", aria: "Switch language to English" },
-  { code: "hi", label: "हिं", aria: "Switch language to Hindi" },
-  { code: "gu", label: "ગુ", aria: "Switch language to Gujarati" },
+  { code: "en", label: "EN", aria: "EN — Switch language to English" },
+  { code: "hi", label: "हिं", aria: "हिं — Switch language to Hindi" },
+  { code: "gu", label: "ગુ", aria: "ગુ — Switch language to Gujarati" },
 ];
 
 export function TopPostBar() {
@@ -66,16 +66,15 @@ export function TopPostBar() {
               aria-hidden="true"
             >
               <path
-                d="M12 11.5C12 8.8 9.8 6.5 7.5 6.5C5.6 6.5 4.2 8 4.2 9.8C4.2 11.8 6.1 13 8.8 12.6C6.1 13 4.2 14.2 4.2 16.2C4.2 18 5.6 19.5 7.5 19.5C9.8 19.5 12 17.2 12 14.5C12 17.2 14.2 19.5 16.5 19.5C18.4 19.5 19.8 18 19.8 16.2C19.8 14.2 17.9 13 15.2 12.6C17.9 13 19.8 11.8 19.8 9.8C19.8 8 18.4 6.5 16.5 6.5C14.2 6.5 12 8.8 12 11.5Z"
+                d="M12 4.5C15.5 7.5 18 10.7 18 14C18 17.1 15.4 19.2 12 19.2C8.6 19.2 6 17.1 6 14C6 10.7 8.5 7.5 12 4.5Z"
                 stroke="#D93848"
                 strokeWidth="2"
-                strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
-                d="M12 14.5V21"
+                d="M12 8.5V21M12 12L15 14M12 15L9 13"
                 stroke="#2B2623"
-                strokeWidth="2"
+                strokeWidth="1.9"
                 strokeLinecap="round"
               />
             </svg>
@@ -84,7 +83,7 @@ export function TopPostBar() {
             <span className="font-display text-base font-bold tracking-tight text-[#2B2623] sm:text-lg">
               {t.brandName}
             </span>
-            <span className="font-mono-code text-[11px] font-semibold tracking-wider text-[#D93848] uppercase">
+            <span className="font-mono-code text-[11px] font-semibold tracking-wider text-[#B52635] uppercase">
               {t.brandTag}
             </span>
           </span>
@@ -158,9 +157,9 @@ export function TopPostBar() {
                   onClick={() => setLocale(item.code)}
                   aria-label={item.aria}
                   aria-pressed={selected}
-                  className={`min-h-[34px] cursor-pointer rounded px-2.5 font-mono-code text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D93848] ${
+                  className={`min-h-[34px] cursor-pointer rounded px-2.5 font-mono-code text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#B52635] ${
                     selected
-                      ? "bg-[#D93848] text-[#FFF8E1]"
+                      ? "bg-[#B52635] text-[#FFF8E1]"
                       : "text-[#2B2623] hover:bg-[#FFF8E1]"
                   }`}
                 >

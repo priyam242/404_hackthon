@@ -165,7 +165,7 @@ export function saveCancellationTicket(input: {
   const normalized = input.brokenPath.trim() || "/unknown";
   const stampCode = String(Math.abs(hashPathname(normalized)) % 900 + 100);
   const ticket: CancellationTicket = {
-    id: `CLV-${stampCode}-${Date.now().toString(36).toUpperCase()}`,
+    id: `PPL-${stampCode}-${Date.now().toString(36).toUpperCase()}`,
     brokenPath: normalized,
     stampKind: input.stampKind,
     stampLabel: input.stampLabel,
@@ -225,11 +225,11 @@ const EXCUSES_EN: Array<(path: string, subject: string) => { headline: string; n
   }),
   (path) => ({
     headline: "Lantern-Cart Detour",
-    note: `Our brass bicycle courier pedaled twice around ${path} until the cobblestones turned into clover fields and polite hedgehogs.`,
+    note: `Our brass bicycle courier pedaled twice around ${path} until the cobblestones turned into fallen pipal leaves and polite hedgehogs.`,
   }),
   (path, subject) => ({
     headline: "Ink-Blotted Atlas Entry",
-    note: `Clover Lane's brass ledger shows "${subject}" was pencilled in invisible lemon juice on ${path}. Holding it near a warm lamp did not help.`,
+    note: `Pipal Lane's brass ledger shows "${subject}" was pencilled in invisible lemon juice on ${path}. Holding it near a warm lamp did not help.`,
   }),
   (path) => ({
     headline: "Tailwind Sorting Mishap",
@@ -244,11 +244,11 @@ const EXCUSES_HI: Array<(path: string, subject: string) => { headline: string; n
   }),
   (path) => ({
     headline: "लालटेन साइकिल मोड़",
-    note: `हमारी पीतल की डाक साइकिल ${path} के चक्कर लगाती रही, पर आगे रास्ता तिपतिया घास के बगीचे में गायब हो गया।`,
+    note: `हमारी पीतल की डाक साइकिल ${path} के चक्कर लगाती रही, पर आगे रास्ता पीपल के शांत बगीचे में गायब हो गया।`,
   }),
   (path, subject) => ({
     headline: "स्याही-धब्बे वाला नक्शा",
-    note: `क्लोवर लेन की बही में ${path} ("${subject}") पेंसिल से धुंधला लिखा था। लैंप के पास रखकर भी सही पता नहीं निकला।`,
+    note: `पीपल लेन की बही में ${path} ("${subject}") पेंसिल से धुंधला लिखा था। लैंप के पास रखकर भी सही पता नहीं निकला।`,
   }),
   (path) => ({
     headline: "हवा का उल्टा झोंका",
@@ -263,11 +263,11 @@ const EXCUSES_GU: Array<(path: string, subject: string) => { headline: string; n
   }),
   (path) => ({
     headline: "ફાનસ સાયકલ વળાંક",
-    note: `અમારી પિત્તળની સાયકલ ${path} શોધતા શોધતા ક્લોવર ગલીના ફૂલોના ખેતરમાં પહોંચી ગઈ.`,
+    note: `અમારી પિત્તળની સાયકલ ${path} શોધતા શોધતા પીપળ ગલીના ફૂલોના બગીચામાં પહોંચી ગઈ.`,
   }),
   (path, subject) => ({
     headline: "ઝાંખો નકશો નોંધ",
-    note: `ક્લોવર લેનના ચોપડામાં ${path} ("${subject}") પેન્સિલથી અધૂરું લખાયેલું હતું. ફાનસના અજવાળે પણ આ સરનામું મળ્યું નહીં.`,
+    note: `પીપળ લેનના ચોપડામાં ${path} ("${subject}") પેન્સિલથી અધૂરું લખાયેલું હતું. ફાનસના અજવાળે પણ આ સરનામું મળ્યું નહીં.`,
   }),
   (path) => ({
     headline: "પવનની ઉલટી લહેર",

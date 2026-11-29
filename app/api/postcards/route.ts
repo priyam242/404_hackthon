@@ -25,7 +25,7 @@ const recentIpTimestamps = new Map<string, number>();
 
 const fallbackStore: PostcardRecord[] = [
   {
-    id: "seed-clover-1",
+    id: "seed-pipal-1",
     author: "Postmaster Chip",
     message: "Left warm butter toast by the chute for anyone arriving from /moon-cheese.",
     broken_path: "/moon-cheese",
@@ -33,7 +33,7 @@ const fallbackStore: PostcardRecord[] = [
     created_at: "2026-11-29T10:15:00.000Z",
   },
   {
-    id: "seed-clover-2",
+    id: "seed-pipal-2",
     author: "Mina from Desk 02",
     message: "Typed /archve instead of /archive again — at least the rubber stamp sounds cozy.",
     broken_path: "/archve",
@@ -42,11 +42,20 @@ const fallbackStore: PostcardRecord[] = [
   },
 ];
 
+function normalizeEnvValue(raw: string | undefined): string {
+  return (raw ?? "").trim().replace(/^["']|["']$/g, "").trim();
+}
+
 function getSupabaseConfig(): { url: string; key: string } | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !key || !/^https?:\/\//i.test(url)) return null;
-  return { url: url.replace(/\/+$/, ""), key };
+  const rawUrl = normalizeEnvValue(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const key = normalizeEnvValue(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  if (!rawUrl || !key || !/^https?:\/\//i.test(rawUrl)) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    return { url: parsed.origin, key };
+  } catch {
+    return null;
+  }
 }
 
 function sanitizeField(raw: unknown): string {

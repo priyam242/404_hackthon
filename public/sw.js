@@ -1,4 +1,4 @@
-const CACHE_NAME = "clover-stamp-404-v3";
+const CACHE_NAME = "pipal-stamp-404-v4";
 const PRECACHE_URLS = [
   "/",
   "/archive",
@@ -77,7 +77,7 @@ self.addEventListener("fetch", (event) => {
           const cachedHome = await caches.match("/");
           if (cachedHome) return cachedHome;
           return new Response(
-            "<!doctype html><html><body style=\"font-family:Georgia,serif;background:#FFF8E1;color:#2B2623;padding:2rem\"><h1>Clover & Stamp — Offline Post Mode</h1><p>Carrier Pigeon Active. Reconnect when ready or return to <a href=\"/\">Main Post Office</a>.</p></body></html>",
+            "<!doctype html><html><body style=\"font-family:Georgia,serif;background:#FFF8E1;color:#2B2623;padding:2rem\"><h1>Pipal & Stamp — Offline Post Mode</h1><p>Carrier Pigeon Active. Reconnect when ready or return to <a href=\"/\">Main Post Office</a>.</p></body></html>",
             { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } },
           );
         }),

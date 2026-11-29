@@ -53,7 +53,7 @@ const CHIP_COPY: Record<
       visit2:
         "Wait—didn't I just stamp your coat?! You got lost twice! Let's get this parcel sorted.",
       visit3:
-        "Three detours on Clover Lane! By brass seal decree, you are now Honorary Deputy Postmaster!",
+        "Three detours on Pipal Lane! By brass seal decree, you are now Honorary Deputy Postmaster!",
       stamped:
         "Thump! Clean Strawberry ink! Slide that envelope down the brass chute whenever you're ready.",
     },
@@ -72,7 +72,7 @@ const CHIP_COPY: Record<
       visit2:
         "अरे रुकिए—क्या मैंने अभी आपके कोट पर मुहर नहीं लगाई थी?! आप दो बार भटक गए!",
       visit3:
-        "क्लोवर लेन में तीन चक्कर! आज से आप हमारे मानद डिप्टी पोस्टमास्टर हैं—पीतल की दराज़ खुल गई!",
+        "पीपल लेन में तीन चक्कर! आज से आप हमारे मानद डिप्टी पोस्टमास्टर हैं—पीतल की दराज़ खुल गई!",
       stamped:
         "खटाक! बढ़िया स्ट्रॉबेरी स्याही लगी है! अब लिफ़ाफ़े को पीतल के शूट में खिसका दें।",
     },
@@ -91,7 +91,7 @@ const CHIP_COPY: Record<
       visit2:
         "અરે ઊભા રહો—શું મેં હમણાં જ તમારા કોટ પર સિક્કો નહોતો માર્યો?! તમે બીજી વાર ભટકી ગયા!",
       visit3:
-        "ક્લોવર લેનમાં ત્રણ ફેરા! હવે તમે અમારા માનદ ડેપ્યુટી પોસ્ટમાસ્ટર છો—પિત્તળનું ખાનું ખૂલી ગયું!",
+        "પીપળ લેનમાં ત્રણ ફેરા! હવે તમે અમારા માનદ ડેપ્યુટી પોસ્ટમાસ્ટર છો—પિત્તળનું ખાનું ખૂલી ગયું!",
       stamped:
         "ખટાક! સરસ સ્ટ્રોબેરી શાહી લાગી છે! હવે આ પરબીડિયું પિત્તળના શૂટમાં મૂકી દો.",
     },
@@ -261,7 +261,7 @@ export function PostmasterChip({
             role="img"
             aria-label={copy.name}
           >
-            {/* Subtle Clover Aura Halo behind Sparrow */}
+            {/* Subtle Paper Halo behind Sparrow */}
             <circle cx="110" cy="84" r="60" fill="#FDF3D0" stroke="#E5D4A3" strokeWidth="1.5" strokeDasharray="4 4" />
 
             {/* Sparrow Tail Feathers */}
@@ -449,7 +449,7 @@ export function PostmasterChip({
         {visitCount >= 2 && previousPath && (
           <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#594F49]">
             <span>{copy.previousSawLabel}:</span>
-            <code className="font-mono-code rounded border border-[#2B2623]/25 bg-[#FDF3D0] px-1.5 py-0.5 text-[11px] font-semibold text-[#D93848]">
+            <code className="font-mono-code rounded border border-[#2B2623]/25 bg-[#FDF3D0] px-1.5 py-0.5 text-[11px] font-semibold text-[#B52635]">
               {previousPath}
             </code>
           </p>

@@ -24,7 +24,7 @@ interface CuriosityCard {
 const CURIOSITY_CARDS: CuriosityCard[] = [
   {
     id: "cloud-lighthouse",
-    stampCode: "CL-01",
+    stampCode: "PPL-01",
     postmark: "FOG ARCHIVE",
     to: {
       en: "The Cloud Lighthouse",
@@ -37,14 +37,14 @@ const CURIOSITY_CARDS: CuriosityCard[] = [
       gu: "વાદળ ફાનસ #7 ના રખેવાળ",
     },
     backNote: {
-      en: "Delivered at sunrise by sparrow relay: keep the upper lantern lit so wayward browsers find Clover Lane before tea cools.",
-      hi: "भोर में गौरैया डाक से संदेश: ऊपर वाली लालटेन जलाए रखें ताकि भटके यात्री चाय ठंडी होने से पहले क्लोवर लेन पहुँच जाएँ।",
-      gu: "સવારે ચકલી ટપાલથી સંદેશ: ઉપરનું ફાનસ ચાલુ રાખજો જેથી ભૂલા પડેલા મુસાફરો ચા ઠંડી થાય તે પહેલાં ક્લોવર લેન પહોંચે.",
+      en: "Delivered at sunrise by sparrow relay: keep the upper lantern lit so wayward browsers find Pipal Lane before tea cools.",
+      hi: "भोर में गौरैया डाक से संदेश: ऊपर वाली लालटेन जलाए रखें ताकि भटके यात्री चाय ठंडी होने से पहले पीपल लेन पहुँच जाएँ।",
+      gu: "સવારે ચકલી ટપાલથી સંદેશ: ઉપરનું ફાનસ ચાલુ રાખજો જેથી ભૂલા પડેલા મુસાફરો ચા ઠંડી થાય તે પહેલાં પીપળ લેન પહોંચે.",
     },
   },
   {
     id: "platform-404",
-    stampCode: "CL-02",
+    stampCode: "PPL-02",
     postmark: "MIDNIGHT RAIL",
     to: {
       en: "Platform 404¾",
@@ -64,7 +64,7 @@ const CURIOSITY_CARDS: CuriosityCard[] = [
   },
   {
     id: "owl-tea",
-    stampCode: "CL-03",
+    stampCode: "PPL-03",
     postmark: "HOLLOW OAK",
     to: {
       en: "Tea for Three Owls",
@@ -83,13 +83,13 @@ const CURIOSITY_CARDS: CuriosityCard[] = [
     },
   },
   {
-    id: "clover-greenhouse",
-    stampCode: "CL-04",
+    id: "pipal-conservatory",
+    stampCode: "PPL-04",
     postmark: "BOTANIC SORT",
     to: {
-      en: "Four-Leaf Conservatory",
-      hi: "चौपत्ती ग्रीनहाउस",
-      gu: "ચાર-પાંદડા ગ્રીનહાઉસ",
+      en: "Sacred Pipal Conservatory",
+      hi: "पीपल पर्ण ग्रीनहाउस",
+      gu: "પવિત્ર પીપળ ગ્રીનહાઉસ",
     },
     frontTag: {
       en: "Box 404, Glasshouse East",
@@ -97,9 +97,9 @@ const CURIOSITY_CARDS: CuriosityCard[] = [
       gu: "બોક્સ 404, પૂર્વ કાચઘર",
     },
     backNote: {
-      en: "Packet of pressed lucky clovers pressed neatly beside every traveler who found our secret drawer.",
-      hi: "गुप्त दराज़ खोजने वाले हर यात्री के लिए चार-पत्ती तिपतिया घास का एक सौभाग्य पत्र यहाँ सहेजा गया है।",
-      gu: "ગુપ્ત ખાનું શોધનાર દરેક મુસાફર માટે ચાર પાંદડાવાળી ક્લોવરની શુભેચ્છા ચિઠ્ઠી અહીં સાચવી છે.",
+      en: "Pressed golden pipal-leaf keepsake tucked neatly beside every traveler who found our secret drawer.",
+      hi: "गुप्त दराज़ खोजने वाले हर यात्री के लिए सुनहरा पीपल पत्ता सौभाग्य पत्र यहाँ सहेजा गया है।",
+      gu: "ગુપ્ત ખાનું શોધનાર દરેક મુસાફર માટે સોનેરી પીપળ પાનની શુભેચ્છા ચિઠ્ઠી અહીં સાચવી છે.",
     },
   },
 ];
@@ -125,12 +125,12 @@ const DRAWER_COPY: Record<
     lockedLabel: "Secret Midnight Brass Drawer (Locked)",
     lockedHint: "Curious? Tap Chip's red cap 3 times, type 404, or return 3 times.",
     openTitle: "Secret Midnight Dead-Letter Drawer",
-    openSubtitle: "Four Unsent Curiosities rescued from Clover Lane's locked brass compartment. Click any card to flip.",
+    openSubtitle: "Four Unsent Curiosities rescued from Pipal Lane's locked brass compartment. Click any card to flip.",
     flipPrompt: "Click card to flip",
     frontSide: "Front Address",
     backSide: "Flipped Message",
     passTitle: "Honorary Deputy Postmaster Souvenir Pass",
-    passSubtitle: "Official Clover & Stamp Counter 404 keepsake",
+    passSubtitle: "Official Pipal & Stamp Counter 404 keepsake",
     copyPass: "Copy Pass",
     copiedPass: "Copied",
     printPass: "Print Pass",
@@ -139,12 +139,12 @@ const DRAWER_COPY: Record<
     lockedLabel: "गुप्त मध्यरात्रि पीतल दराज़ (तालाबंद)",
     lockedHint: "जिज्ञासु हैं? चिप की लाल टोपी 3 बार टैप करें, 404 टाइप करें, या 3 बार वापस आएँ।",
     openTitle: "गुप्त मध्यरात्रि डेड-लेटर दराज़",
-    openSubtitle: "क्लोवर लेन की पीतल दराज़ से मिली 4 अनभेजी रोचक चिट्ठियाँ। पलटने के लिए कार्ड पर क्लिक करें।",
+    openSubtitle: "पीपल लेन की पीतल दराज़ से मिली 4 अनभेजी रोचक चिट्ठियाँ। पलटने के लिए कार्ड पर क्लिक करें।",
     flipPrompt: "पलटने के लिए क्लिक करें",
     frontSide: "आगे का पता",
     backSide: "पलटा संदेश",
     passTitle: "मानद डिप्टी पोस्टमास्टर स्मृति पास",
-    passSubtitle: "आधिकारिक क्लोवर एंड स्टाम्प काउंटर 404 स्मारिका",
+    passSubtitle: "आधिकारिक पीपल एंड स्टाम्प काउंटर 404 स्मारिका",
     copyPass: "पास कॉपी करें",
     copiedPass: "कॉपी हुआ",
     printPass: "प्रिंट करें",
@@ -153,12 +153,12 @@ const DRAWER_COPY: Record<
     lockedLabel: "ગુપ્ત મધરાત પિત્તળ ખાનું (બંધ)",
     lockedHint: "રસ છે? ચિપની લાલ ટોપી પર 3 વાર ટૅપ કરો, 404 ટાઇપ કરો, અથવા 3 વાર પાછા આવો.",
     openTitle: "ગુપ્ત મધરાત ડેડ-લેટર ખાનું",
-    openSubtitle: "ક્લોવર લેનના બંધ પિત્તળ ખાનામાંથી મળેલા 4 અણમોકલ્યા પત્રો. પલટાવવા કાર્ડ પર ક્લિક કરો.",
+    openSubtitle: "પીપળ લેનના બંધ પિત્તળ ખાનામાંથી મળેલા 4 અણમોકલ્યા પત્રો. પલટાવવા કાર્ડ પર ક્લિક કરો.",
     flipPrompt: "પલટાવવા ક્લિક કરો",
     frontSide: "આગળનું સરનામું",
     backSide: "અંદરનો સંદેશ",
     passTitle: "માનદ ડેપ્યુટી પોસ્ટમાસ્ટર સ્મૃતિ પાસ",
-    passSubtitle: "સત્તાવાર ક્લોવર અને સ્ટેમ્પ કાઉન્ટર 404 પાસ",
+    passSubtitle: "સત્તાવાર પીપળ અને સ્ટેમ્પ કાઉન્ટર 404 પાસ",
     copyPass: "પાસ કૉપિ કરો",
     copiedPass: "કૉપિ થયું",
     printPass: "પ્રિન્ટ કરો",
@@ -183,7 +183,7 @@ export function SecretBrassDrawer({
   };
 
   const passSerial = `DEPUTY-${formatOdometer(visitCount || 1)}-404`;
-  const passText = `CLOVER & STAMP — COUNTER 404\n${copy.passTitle}\nSerial: ${passSerial} | Last Detour: ${currentPath}`;
+  const passText = `PIPAL & STAMP — COUNTER 404\n${copy.passTitle}\nSerial: ${passSerial} | Last Detour: ${currentPath}`;
 
   const handleCopyPass = async () => {
     try {
@@ -263,13 +263,13 @@ export function SecretBrassDrawer({
                   className={`font-mono-code rounded border px-1.5 py-0.5 font-bold ${
                     isFlipped
                       ? "border-[#F4C95D]/50 text-[#F4C95D]"
-                      : "border-[#D93848]/40 text-[#D93848]"
+                      : "border-[#B52635]/40 text-[#B52635]"
                   }`}
                 >
                   {card.stampCode} • {card.postmark}
                 </span>
                 <Sparkles
-                  className={`h-3.5 w-3.5 ${isFlipped ? "text-[#F4C95D]" : "text-[#D93848]"}`}
+                  className={`h-3.5 w-3.5 ${isFlipped ? "text-[#F4C95D]" : "text-[#B52635]"}`}
                   aria-hidden="true"
                 />
               </div>
@@ -310,7 +310,7 @@ export function SecretBrassDrawer({
           <div>
             <p className="font-display text-sm font-bold text-[#2B2623]">{copy.passTitle}</p>
             <p className="text-xs text-[#594F49]">{copy.passSubtitle}</p>
-            <p className="font-mono-code mt-1 text-[11px] font-semibold text-[#D93848]">
+            <p className="font-mono-code mt-1 text-[11px] font-semibold text-[#B52635]">
               {passSerial} • {currentPath}
             </p>
           </div>
@@ -323,7 +323,7 @@ export function SecretBrassDrawer({
             className="tactile-btn inline-flex items-center gap-1.5 rounded-md border-2 border-[#2B2623] bg-[#FDF3D0] px-3 py-1.5 text-xs font-bold text-[#2B2623] shadow-[2px_2px_0_#2B2623] hover:bg-[#FFF8E1]"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-[#D93848]" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-[#B52635]" aria-hidden="true" />
             ) : (
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -333,7 +333,7 @@ export function SecretBrassDrawer({
           <button
             type="button"
             onClick={handlePrintPass}
-            className="tactile-btn inline-flex items-center gap-1.5 rounded-md border-2 border-[#2B2623] bg-[#D93848] px-3 py-1.5 text-xs font-bold text-[#FFF8E1] shadow-[2px_2px_0_#2B2623] hover:bg-[#B52635]"
+            className="tactile-btn inline-flex items-center gap-1.5 rounded-md border-2 border-[#2B2623] bg-[#B52635] px-3 py-1.5 text-xs font-bold text-[#FFF8E1] shadow-[2px_2px_0_#2B2623] hover:bg-[#991E2B]"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{copy.printPass}</span>

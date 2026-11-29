@@ -12,16 +12,16 @@ export interface SiteRoute {
 export const SITE_ROUTES: SiteRoute[] = [
   {
     path: "/",
-    code: "CL-001",
+    code: "PPL-001",
     title: {
       en: "Main Post Office",
       hi: "मुख्य डाकघर",
       gu: "મુખ્ય પોસ્ટ ઓફિસ",
     },
     subtitle: {
-      en: "Clover Lane front counter, parcel drop & live address tester",
-      hi: "क्लोवर लेन मुख्य काउंटर और पता जांच डेस्क",
-      gu: "ક્લોવર લેન મુખ્ય કાઉન્ટર અને સરનામું ચકાસણી ડેસ્ક",
+      en: "Pipal Lane front counter, parcel drop & live address tester",
+      hi: "पीपल लेन मुख्य काउंटर और पता जांच डेस्क",
+      gu: "પીપળ લેન મુખ્ય કાઉન્ટર અને સરનામું ચકાસણી ડેસ્ક",
     },
     deskNote: {
       en: "Open daily from dawn till the ink dries.",
@@ -33,7 +33,7 @@ export const SITE_ROUTES: SiteRoute[] = [
       "main",
       "post",
       "office",
-      "clover",
+      "pipal",
       "counter",
       "desk",
       "front",
@@ -43,7 +43,7 @@ export const SITE_ROUTES: SiteRoute[] = [
   },
   {
     path: "/archive",
-    code: "CL-042",
+    code: "PPL-042",
     title: {
       en: "Dead-Letter Ledger",
       hi: "गुमशुदा पत्र बही",
@@ -75,7 +75,7 @@ export const SITE_ROUTES: SiteRoute[] = [
   },
   {
     path: "/stamps",
-    code: "CL-108",
+    code: "PPL-108",
     title: {
       en: "Stamp Cabinet",
       hi: "डाक टिकट संग्रह",
@@ -106,7 +106,7 @@ export const SITE_ROUTES: SiteRoute[] = [
   },
   {
     path: "/dispatch",
-    code: "CL-204",
+    code: "PPL-204",
     title: {
       en: "Dispatch Directory",
       hi: "प्रेषण निर्देशिका",
@@ -118,7 +118,7 @@ export const SITE_ROUTES: SiteRoute[] = [
       gu: "સત્તાવાર માર્ગ સૂચિ અને પાર્સલ શોધ કાઉન્ટર",
     },
     deskNote: {
-      en: "Verify any Clover Lane address before sealing the flap.",
+      en: "Verify any Pipal Lane address before sealing the flap.",
       hi: "लिफाफा बंद करने से पहले सही पता जांचें।",
       gu: "કવર બંધ કરતા પહેલા સાચું સરનામું ચકાસો.",
     },

@@ -103,7 +103,7 @@ const STAGE_COPY: Record<
     keyboardStampBtn: "Thump Stamp",
     chuteBtn: "Drop in Rescue Chute",
     chuteLockedHint: "Stamp the envelope at least once to unlock the brass chute",
-    chuteDoneTitle: "Envelope Sorted! Clover Ticket Punched",
+    chuteDoneTitle: "Envelope Sorted! Pipal Ticket Punched",
     chuteDoneDesc: "Saved to your Stamp Cabinet (/stamps). Choose your quickest route out:",
     ticketBadge: "Cancellation Ticket",
     openSuggested: "Go to Suggested Route",
@@ -123,7 +123,7 @@ const STAGE_COPY: Record<
     keyboardStampBtn: "मुहर लगाएँ",
     chuteBtn: "बचाव शूट में डालें",
     chuteLockedHint: "पीतल शूट खोलने के लिए कम से कम 1 मुहर लगाएँ",
-    chuteDoneTitle: "लिफ़ाफ़ा छँट गया! क्लोवर टिकट पंच हुआ",
+    chuteDoneTitle: "लिफ़ाफ़ा छँट गया! पीपल टिकट पंच हुआ",
     chuteDoneDesc: "आपकी स्टाम्प अलमारी (/stamps) में सहेजा गया। अब सही रास्ता चुनें:",
     ticketBadge: "रद्दीकरण टिकट",
     openSuggested: "सुझाए गए पते पर जाएँ",
@@ -143,7 +143,7 @@ const STAGE_COPY: Record<
     keyboardStampBtn: "સિક્કો મારો",
     chuteBtn: "બચાવ શૂટમાં મૂકો",
     chuteLockedHint: "પિત્તળ શૂટ ખોલવા માટે ઓછામાં ઓછો 1 સ્ટેમ્પ લગાવો",
-    chuteDoneTitle: "પરબીડિયું ગોઠવાયું! ક્લોવર ટિકિટ પંચ થઈ",
+    chuteDoneTitle: "પરબીડિયું ગોઠવાયું! પીપળ ટિકિટ પંચ થઈ",
     chuteDoneDesc: "તમારા સ્ટેમ્પ કેબિનેટ (/stamps) માં સાચવેલ છે. હવે સાચો રસ્તો પસંદ કરો:",
     ticketBadge: "કેન્સલેશન ટિકિટ",
     openSuggested: "સૂચવેલા સરનામે જાઓ",
@@ -309,7 +309,7 @@ export function LostEnvelopeStage({
             className={`rounded-full border px-2 py-0.5 ${
               flapOpen
                 ? "border-[#2B2623] bg-[#2B2623] text-[#FFF8E1]"
-                : "border-[#D93848] bg-[#FFF8E1] text-[#D93848]"
+                : "border-[#B52635] bg-[#FFF8E1] text-[#B52635]"
             }`}
           >
             {copy.step1}
@@ -319,7 +319,7 @@ export function LostEnvelopeStage({
               placedStamps.length > 0
                 ? "border-[#2B2623] bg-[#2B2623] text-[#FFF8E1]"
                 : flapOpen
-                  ? "border-[#D93848] bg-[#FFF8E1] text-[#D93848]"
+                  ? "border-[#B52635] bg-[#FFF8E1] text-[#B52635]"
                   : "border-[#2B2623]/25 bg-[#FFF8E1]/70 text-[#594F49]"
             }`}
           >
@@ -330,7 +330,7 @@ export function LostEnvelopeStage({
               chuteDropped
                 ? "border-[#2B2623] bg-[#2B2623] text-[#FFF8E1]"
                 : placedStamps.length > 0
-                  ? "border-[#D93848] bg-[#FFF8E1] text-[#D93848]"
+                  ? "border-[#B52635] bg-[#FFF8E1] text-[#B52635]"
                   : "border-[#2B2623]/25 bg-[#FFF8E1]/70 text-[#594F49]"
             }`}
           >
@@ -356,7 +356,7 @@ export function LostEnvelopeStage({
         >
           {!flapOpen ? (
             <div className="flex flex-col items-center gap-2 py-2 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#2B2623] bg-[#D93848] text-[#FFF8E1] shadow-[0_2px_0_#2B2623]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#2B2623] bg-[#B52635] text-[#FFF8E1] shadow-[0_2px_0_#2B2623]">
                 <span className="font-display text-[10px] font-extrabold tracking-widest">
                   404
                 </span>
@@ -364,7 +364,7 @@ export function LostEnvelopeStage({
               <button
                 type="button"
                 onClick={handleBreakSeal}
-                className="tactile-btn inline-flex items-center gap-2 rounded-md border-2 border-[#2B2623] bg-[#D93848] px-3.5 py-2 text-xs font-bold text-[#FFF8E1] shadow-[2px_2px_0_#2B2623] hover:bg-[#B52635]"
+                className="tactile-btn inline-flex items-center gap-2 rounded-md border-2 border-[#2B2623] bg-[#B52635] px-3.5 py-2 text-xs font-bold text-[#FFF8E1] shadow-[2px_2px_0_#2B2623] hover:bg-[#991E2B]"
               >
                 <MailOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{copy.breakSealBtn}</span>
@@ -373,7 +373,7 @@ export function LostEnvelopeStage({
           ) : (
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
-                <span className="font-mono-code font-bold uppercase tracking-wider text-[#D93848]">
+                <span className="font-mono-code font-bold uppercase tracking-wider text-[#B52635]">
                   {copy.inspectorSlipLabel} • {excuse.slipNumber}
                 </span>
                 <span className="font-medium text-[#594F49]">{excuse.headline}</span>
@@ -403,11 +403,11 @@ export function LostEnvelopeStage({
             }}
             className="pointer-events-none absolute z-10 select-none rounded border-[2.5px] border-[#D93848] bg-[#FFF8E1]/80 px-2.5 py-1 text-center shadow-sm"
           >
-            <span className="font-mono-code block text-[10px] font-extrabold tracking-widest text-[#D93848]">
+            <span className="font-mono-code block text-[10px] font-extrabold tracking-widest text-[#B52635]">
               {mark.label}
             </span>
             <span className="font-mono-code block text-[8px] font-semibold tracking-wider text-[#B52635]">
-              CLOVER DESK 404
+              PIPAL DESK 404
             </span>
           </div>
         ))}

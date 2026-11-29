@@ -53,7 +53,7 @@ function tokenizePath(rawPath: string): string[] {
 }
 
 /**
- * Matches a broken URL path against canonical Clover Lane routes using
+ * Matches a broken URL path against canonical Pipal Lane routes using
  * Levenshtein edit distance and token matching.
  * Returns null if nothing reaches a meaningful similarity threshold.
  */
