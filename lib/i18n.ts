@@ -1,0 +1,135 @@
+import type { Locale } from "./routes";
+
+export interface Dictionary {
+  brandName: string;
+  brandTag: string;
+  soundMuted: string;
+  soundReady: string;
+  counterStatus: string;
+  // 404 Page
+  stampBadge: string;
+  returnedLabel: string;
+  toLabel: string;
+  headline: string;
+  body: string;
+  forwardingLabel: string;
+  forwardingHint: string;
+  noGuessHint: string;
+  openSuggested: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  noSearchResults: string;
+  walkBackPrimary: string;
+  stepBackFallback: string;
+  s02SlotLabel: string;
+  s02SlotTitle: string;
+  s02SlotBody: string;
+  // Home
+  homeEyebrow: string;
+  homeHeading: string;
+  homeLead: string;
+  testHeading: string;
+  testSubheading: string;
+  testPlaceholder: string;
+  testButton: string;
+  directoryHeading: string;
+}
+
+export const DICTIONARY: Record<Locale, Dictionary> = {
+  en: {
+    brandName: "Clover & Stamp",
+    brandTag: "Counter 404",
+    soundMuted: "Sound: Muted",
+    soundReady: "Sound: Quiet Ink",
+    counterStatus: "POCKET POST DESK OPEN",
+    stampBadge: "404 • ADDRESS MISSING",
+    returnedLabel: "RETURNED TO SENDER — CLOVER LANE",
+    toLabel: "Addressed To:",
+    headline: "This street isn't on Clover Lane.",
+    body: "Our sorting clerk checked every cubbyhole twice, and that address doesn't exist in the Clover & Stamp registry. Your envelope was returned safely to Counter 404 instead of getting lost in the rain.",
+    forwardingLabel: "Pencilled Forwarding Suggestion",
+    forwardingHint: "Closest matching route from our ledger:",
+    noGuessHint: "No close street name matched — browse the verified directory below or head back to the Main Post Office.",
+    openSuggested: "Forward to",
+    searchLabel: "Instant Route Directory",
+    searchPlaceholder: "Search real pages (e.g. archive, stamps, dispatch)...",
+    noSearchResults: "No Clover Lane desks match that filter.",
+    walkBackPrimary: "Walk back to Main Post Office (/)",
+    stepBackFallback: "Step Back",
+    s02SlotLabel: "SORTING TRAY STAGE • S02 READY",
+    s02SlotTitle: "Postmaster Chip's Desk",
+    s02SlotBody: "Reserved inspection mat for envelope flap-lift, rubber-stamp ink press, and Chip's sorting animations.",
+    homeEyebrow: "CLOVER LANE MAIN POST OFFICE • COUNTER 01",
+    homeHeading: "Warm paper, crisp ink, and zero lost travellers.",
+    homeLead: "Welcome to the Pocket Dead-Letter Desk. Explore our surviving dispatches, inspect commemorative stamps, or send a deliberately mistyped letter to test our real HTTP 404 recovery counter.",
+    testHeading: "Test a Broken Address",
+    testSubheading: "Send a stray envelope to any nonexistent route — the server responds with a genuine HTTP 404 status and lands you at Counter 404.",
+    testPlaceholder: "/moon-cheese",
+    testButton: "Dispatch Broken Address",
+    directoryHeading: "Verified Clover Lane Counters",
+  },
+  hi: {
+    brandName: "क्लोवर और स्टाम्प",
+    brandTag: "काउंटर 404",
+    soundMuted: "ध्वनि: मौन",
+    soundReady: "ध्वनि: शांत स्याही",
+    counterStatus: "डाक डेस्क खुला है",
+    stampBadge: "404 • पता अनुपलब्ध",
+    returnedLabel: "प्रेषक को वापस — क्लोवर लेन",
+    toLabel: "लिखा पता:",
+    headline: "यह गली क्लोवर लेन में नहीं मिली।",
+    body: "हमारे डाक बाबू ने हर खाना दो बार जाँचा, पर यह पता क्लोवर एंड स्टाम्प की बही में दर्ज नहीं है। आपका लिफाफा बारिश में खोने के बजाय सुरक्षित काउंटर 404 पर लौट आया है।",
+    forwardingLabel: "पेंसिल से सुझाया गया सही पता",
+    forwardingHint: "हमारी बही से सबसे मिलता-जुलता रास्ता:",
+    noGuessHint: "कोई सीधा मिलान नहीं मिला — नीचे दी सूची देखें या मुख्य डाकघर लौटें।",
+    openSuggested: "आगे भेजें:",
+    searchLabel: "तुरंत मार्ग खोज",
+    searchPlaceholder: "सही पेज खोजें (जैसे archive, stamps, dispatch)...",
+    noSearchResults: "इस खोज से कोई डाक काउंटर नहीं मिला।",
+    walkBackPrimary: "मुख्य डाकघर लौटें (/)",
+    stepBackFallback: "पीछे जाएं",
+    s02SlotLabel: "छंटाई ट्रे • S02 के लिए तैयार",
+    s02SlotTitle: "पोस्टमास्टर चिप की मेज",
+    s02SlotBody: "लिफाफा खोलने, रबर स्टाम्प और चिप के एनीमेशन के लिए सुरक्षित स्थान।",
+    homeEyebrow: "क्लोवर लेन मुख्य डाकघर • काउंटर 01",
+    homeHeading: "गरम कागज, गहरी स्याही, और हर यात्री का सही ठिकाना।",
+    homeLead: "पॉकेट डेड-लेटर डेस्क में आपका स्वागत है। बची हुई चिट्ठियाँ देखें, डाक टिकट निहारें, या असली HTTP 404 जांचने के लिए कोई गलत पता भेजें।",
+    testHeading: "गलत पता जांचें",
+    testSubheading: "किसी अनजाने पते पर पत्र भेजें — सर्वर असली HTTP 404 के साथ काउंटर 404 दिखाएगा।",
+    testPlaceholder: "/moon-cheese",
+    testButton: "गलत पता भेजें",
+    directoryHeading: "क्लोवर लेन के सत्यापित काउंटर",
+  },
+  gu: {
+    brandName: "ક્લોવર અને સ્ટેમ્પ",
+    brandTag: "કાઉન્ટર 404",
+    soundMuted: "અવાજ: મૌન",
+    soundReady: "અવાજ: શાંત શાહી",
+    counterStatus: "પોસ્ટ ડેસ્ક ખુલ્લું છે",
+    stampBadge: "404 • સરનામું અજાણ્યું",
+    returnedLabel: "મોકલનારને પરત — ક્લોવર લેન",
+    toLabel: "લખેલું સરનામું:",
+    headline: "આ શેરી ક્લોવર લેન પર મળી નથી.",
+    body: "અમારા ટપાલ કારકુને દરેક ખાનું બે વાર તપાસ્યું, પરંતુ આ સરનામું અમારી નોંધવહીમાં નથી. તમારું કવર ખોવાઈ જવાને બદલે સલામત રીતે કાઉન્ટર 404 પર પાછું આવ્યું છે.",
+    forwardingLabel: "પેન્સિલથી સૂચવેલો નજીકનો માર્ગ",
+    forwardingHint: "અમારી નોંધવહી મુજબ સૌથી નજીકનું સરનામું:",
+    noGuessHint: "કોઈ સીધો મેળ મળ્યો નથી — નીચેની સૂચિ જુઓ અથવા મુખ્ય પોસ્ટ ઓફિસ પર જાઓ.",
+    openSuggested: "અહીં મોકલો:",
+    searchLabel: "ઝડપી માર્ગ શોધ",
+    searchPlaceholder: "સાચા પાનાં શોધો (દા.ત. archive, stamps, dispatch)...",
+    noSearchResults: "આ શોધ માટે કોઈ કાઉન્ટર મળ્યું નથી.",
+    walkBackPrimary: "મુખ્ય પોસ્ટ ઓફિસ પર પાછા જાઓ (/)",
+    stepBackFallback: "પાછા જાઓ",
+    s02SlotLabel: "વર્ગીકરણ ટ્રે • S02 માટે તૈયાર",
+    s02SlotTitle: "પોસ્ટમાસ્ટર ચિપનું ટેબલ",
+    s02SlotBody: "કવર ખોલવા, રબર સ્ટેમ્પ અને ચિપના એનિમેશન માટે આરક્ષિત જગ્યા.",
+    homeEyebrow: "ક્લોવર લેન મુખ્ય પોસ્ટ ઓફિસ • કાઉન્ટર 01",
+    homeHeading: "હૂંફાળો કાગળ, સ્પષ્ટ શાહી અને દરેક મુસાફરનો સાચો રસ્તો.",
+    homeLead: "પોકેટ ડેડ-લેટર ડેસ્કમાં આપનું સ્વાગત છે. જૂના પત્રો જુઓ, ટપાલ ટિકિટો નિહાળો અથવા સાચો HTTP 404 ચકાસવા ખોટું સરનામું મોકલો.",
+    testHeading: "ખોટું સરનામું ચકાસો",
+    testSubheading: "અજાણ્યા સરનામે પત્ર મોકલો — સર્વર સાચો HTTP 404 આપી કાઉન્ટર 404 બતાવશે.",
+    testPlaceholder: "/moon-cheese",
+    testButton: "ખોટું સરનામું મોકલો",
+    directoryHeading: "ક્લોવર લેનના માન્ય કાઉન્ટરો",
+  },
+};

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --paper-base: #FFF8E1;
+  --paper-cream: #FDF3D0;
+  --paper-edge: #E5D4A3;
+  --stamp-ink: #D93848;
+  --stamp-ink-deep: #B52635;
+  --pencil-graphite: #2B2623;
+  --pencil-muted: #594F49;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper-base);
+    color: var(--pencil-graphite);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--paper-base);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(253, 243, 208, 0.9) 0%, transparent 45%),
+      radial-gradient(circle at 88% 82%, rgba(253, 243, 208, 0.85) 0%, transparent 50%),
+      linear-gradient(180deg, #FFF8E1 0%, #FDF3D0 100%);
+    color: var(--pencil-graphite);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Subtle stationary paper grain on fixed non-interactive layer */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-hand {
+  font-family: var(--font-caveat), cursive;
+}
+
+.font-mono-code {
+  font-family: var(--font-jetbrains), monospace;
+}
+
+/* Scalloped postage stamp border using pure CSS radial-gradient */
+.stamp-scalloped {
+  position: relative;
+  padding: 10px;
+  background-color: var(--paper-base);
+  background-image:
+    radial-gradient(circle at 8px 0, transparent 5px, var(--paper-base) 5.5px),
+    radial-gradient(circle at 8px 100%, transparent 5px, var(--paper-base) 5.5px);
+  background-size: 16px 50%;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 100%;
+  filter: drop-shadow(0 6px 14px rgba(43, 38, 35, 0.12));
+}
+
+.stamp-perforated-badge {
+  position: relative;
+  background-color: var(--stamp-ink);
+  color: #FFF8E1;
+  background-image:
+    radial-gradient(circle at 6px 0, var(--paper-base) 3.5px, transparent 4px),
+    radial-gradient(circle at 6px 100%, var(--paper-base) 3.5px, transparent 4px);
+  background-size: 12px 50%;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 100%;
+}
+
+/* Tactile returned envelope card */
+.envelope-card {
+  background-color: var(--paper-base);
+  border: 2px solid var(--pencil-graphite);
+  box-shadow:
+    6px 6px 0px 0px rgba(43, 38, 35, 0.9),
+    0 18px 36px -14px rgba(43, 38, 35, 0.16);
+}
+
+.envelope-airmail-rule {
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stamp-ink) 0px,
+    var(--stamp-ink) 10px,
+    var(--paper-base) 10px,
+    var(--paper-base) 18px,
+    var(--pencil-graphite) 18px,
+    var(--pencil-graphite) 28px,
+    var(--paper-base) 28px,
+    var(--paper-base) 36px
+  );
+}
+
+.desk-lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(43, 38, 35, 0.11) 31px,
+    rgba(43, 38, 35, 0.11) 32px
+  );
+}
+
+.tactile-btn {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.tactile-btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.tactile-btn:active {
+  transform: translate(2px, 2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tactile-btn,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
