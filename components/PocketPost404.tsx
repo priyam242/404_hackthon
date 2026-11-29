@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -10,10 +10,19 @@ import {
   Home,
   MailWarning,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { usePostOffice } from "./PostOfficeProvider";
+import { PostmasterChip, type ChipMood } from "./PostmasterChip";
+import { LostEnvelopeStage } from "./LostEnvelopeStage";
+import { SecretBrassDrawer } from "./SecretBrassDrawer";
 import { guessIntendedRoute, searchRoutes } from "@/lib/fuzzyMatch";
+import {
+  DEFAULT_VISITOR_MEMORY,
+  recordLostVisit,
+  unlockSecretDrawer,
+  type CancellationTicket,
+  type VisitorMemory,
+} from "@/lib/visitorMemory";
 
 export function PocketPost404() {
   const rawPathname = usePathname();
@@ -23,10 +32,56 @@ export function PocketPost404() {
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
   const [hasHistory, setHasHistory] = useState(false);
+  const [memory, setMemory] = useState<VisitorMemory>(DEFAULT_VISITOR_MEMORY);
+  const [chipMood, setChipMood] = useState<ChipMood>("curious");
+  const [capClicks, setCapClicks] = useState(0);
+  const keyBufferRef = useRef("");
 
   useEffect(() => {
+    const resolvedPath =
+      rawPathname || (typeof window !== "undefined" ? window.location.pathname : "/unknown");
     setMounted(true);
     setHasHistory(window.history.length > 1);
+
+    const updated = recordLostVisit(resolvedPath);
+    setMemory(updated);
+    setChipMood(
+      updated.visitCount >= 3
+        ? "proud-deputy"
+        : updated.visitCount === 2
+          ? "shocked-repeat-visitor"
+          : "curious",
+    );
+  }, [rawPathname]);
+
+  // Keyboard secret shortcut: typing "404" outside input fields unlocks Secret Brass Drawer
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key.length !== 1) return;
+
+      const nextBuffer = (keyBufferRef.current + event.key).slice(-3);
+      keyBufferRef.current = nextBuffer;
+
+      if (nextBuffer === "404") {
+        const unlocked = unlockSecretDrawer();
+        setMemory(unlocked);
+        window.dispatchEvent(new CustomEvent("post404:sfx", { detail: { type: "drawer" } }));
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const pathname = mounted
@@ -35,7 +90,7 @@ export function PocketPost404() {
 
   const suggestion = useMemo(
     () => (mounted ? guessIntendedRoute(pathname) : null),
-    [mounted, pathname]
+    [mounted, pathname],
   );
   const filteredRoutes = useMemo(() => searchRoutes(query), [query]);
 
@@ -47,8 +102,25 @@ export function PocketPost404() {
     }
   };
 
+  const handleCapClick = () => {
+    setCapClicks((prev) => {
+      const next = prev + 1;
+      if (next >= 3) {
+        const unlocked = unlockSecretDrawer();
+        setMemory(unlocked);
+        window.dispatchEvent(new CustomEvent("post404:sfx", { detail: { type: "drawer" } }));
+      }
+      return next;
+    });
+  };
+
+  const handleTicketPunched = (_ticket: CancellationTicket, nextMemory: VisitorMemory) => {
+    setMemory(nextMemory);
+    setChipMood(nextMemory.visitCount >= 3 ? "proud-deputy" : "delighted-stamp");
+  };
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
       {/* Returned Envelope Card */}
       <article
         aria-labelledby="counter-404-heading"
@@ -56,9 +128,9 @@ export function PocketPost404() {
       >
         <div className="envelope-airmail-rule" aria-hidden="true" />
 
-        <div className="p-5 sm:p-8">
+        <div className="p-5 sm:p-7">
           {/* Top Envelope Meta Row: Returned Label + Scalloped Strawberry 404 Stamp */}
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-dashed border-[#2B2623]/25 pb-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-dashed border-[#2B2623]/25 pb-5">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 rounded border border-[#2B2623]/40 bg-[#FDF3D0] px-2.5 py-1 font-mono-code text-xs font-bold tracking-wider text-[#2B2623]">
                 <MailWarning className="h-3.5 w-3.5 text-[#D93848]" aria-hidden="true" />
@@ -101,11 +173,11 @@ export function PocketPost404() {
             </div>
           </div>
 
-          {/* Pencilled Address + Warm Explanation + S02 Interactive Stage Slot */}
+          {/* Left: Pencilled Address + Unobstructed Escape + Chip | Right: 3-Step Dead-Letter Toy */}
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-7">
+            <div className="space-y-5 lg:col-span-5">
               {/* Handwritten broken URL */}
-              <div className="desk-lined-paper rounded-lg border-2 border-[#2B2623]/25 bg-[#FDF3D0]/80 p-4 sm:p-5">
+              <div className="desk-lined-paper rounded-lg border-2 border-[#2B2623]/25 bg-[#FDF3D0]/80 p-4">
                 <span className="font-mono-code text-xs font-bold tracking-wider text-[#594F49] uppercase">
                   {t.toLabel}
                 </span>
@@ -117,23 +189,23 @@ export function PocketPost404() {
                 </p>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <h1
                   id="counter-404-heading"
                   className="font-display text-2xl font-bold tracking-tight text-[#2B2623] sm:text-3xl"
                 >
                   {t.headline}
                 </h1>
-                <p className="max-w-[65ch] text-base leading-relaxed text-[#594F49]">
+                <p className="max-w-[65ch] text-sm leading-relaxed text-[#594F49] sm:text-base">
                   {t.body}
                 </p>
               </div>
 
-              {/* Primary & Secondary Escape Actions */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              {/* Primary & Secondary Escape Actions — Always Visible Above the Fold */}
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/"
-                  className="tactile-btn inline-flex min-h-[46px] items-center gap-2 rounded-lg border-2 border-[#2B2623] bg-[#D93848] px-5 py-2.5 text-sm font-bold text-[#FFF8E1] shadow-[3px_3px_0_#2B2623] hover:bg-[#B52635] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B2623]"
+                  className="tactile-btn inline-flex min-h-[46px] items-center gap-2 rounded-lg border-2 border-[#2B2623] bg-[#D93848] px-4 py-2.5 text-sm font-bold text-[#FFF8E1] shadow-[3px_3px_0_#2B2623] hover:bg-[#B52635] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B2623]"
                 >
                   <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t.walkBackPrimary}</span>
@@ -150,69 +222,35 @@ export function PocketPost404() {
                   </span>
                 </button>
               </div>
+
+              {/* Postmaster Chip SVG Mascot + Cursor Tracking + Visit 1/2/3+ Memory */}
+              <PostmasterChip
+                locale={locale}
+                visitCount={mounted ? memory.visitCount : 1}
+                previousPath={mounted ? memory.previousPath : null}
+                mood={chipMood}
+                drawerUnlocked={mounted ? memory.drawerUnlocked : false}
+                capClicks={capClicks}
+                onCapClick={handleCapClick}
+              />
             </div>
 
-            {/* Clean Stage Slot Reserved for S02 Postmaster Chip, Flap-Lift & Stamp Toy */}
+            {/* S02 3-Step Interactive Dead-Letter Toy Stage */}
             <section
               data-stage="s02-postmaster-chip-slot"
               aria-label={t.s02SlotTitle}
-              className="flex flex-col justify-between rounded-xl border-2 border-dashed border-[#2B2623]/40 bg-[#FDF3D0] p-5 lg:col-span-5"
+              className="lg:col-span-7"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-code rounded bg-[#2B2623] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#FFF8E1]">
-                  {t.s02SlotLabel}
-                </span>
-                <Sparkles className="h-4 w-4 text-[#D93848]" aria-hidden="true" />
-              </div>
-
-              <div className="my-5 flex flex-col items-center justify-center rounded-lg border border-[#2B2623]/20 bg-[#FFF8E1] p-5 text-center">
-                {/* Tactile Stationery Envelope Seal Placeholder SVG */}
-                <svg
-                  width="120"
-                  height="88"
-                  viewBox="0 0 120 88"
-                  fill="none"
-                  aria-hidden="true"
-                  className="mb-3"
-                >
-                  <rect
-                    x="6"
-                    y="14"
-                    width="108"
-                    height="66"
-                    rx="8"
-                    fill="#FDF3D0"
-                    stroke="#2B2623"
-                    strokeWidth="2.5"
-                  />
-                  <path
-                    d="M8 18L60 52L112 18"
-                    stroke="#2B2623"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <circle cx="60" cy="50" r="13" fill="#D93848" stroke="#2B2623" strokeWidth="2" />
-                  <path
-                    d="M55 50L58.5 53.5L65.5 46.5"
-                    stroke="#FFF8E1"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <h2 className="font-display text-base font-bold text-[#2B2623]">
-                  {t.s02SlotTitle}
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#594F49]">
-                  {t.s02SlotBody}
-                </p>
-              </div>
-
-              <div className="font-mono-code flex items-center justify-between text-[11px] text-[#594F49]">
-                <span>TRAY: #404-A</span>
-                <span>READY FOR S02</span>
-              </div>
+              <LostEnvelopeStage
+                locale={locale}
+                pathname={pathname}
+                mounted={mounted}
+                visitCount={mounted ? memory.visitCount : 1}
+                suggestedPath={suggestion ? suggestion.route.path : null}
+                suggestedTitle={suggestion ? suggestion.route.title[locale] : null}
+                onMoodChange={setChipMood}
+                onTicketPunched={handleTicketPunched}
+              />
             </section>
           </div>
         </div>
@@ -327,6 +365,14 @@ export function PocketPost404() {
           </div>
         </div>
       </section>
+
+      {/* Bonus Secret Midnight Brass Drawer */}
+      <SecretBrassDrawer
+        locale={locale}
+        unlocked={mounted ? memory.drawerUnlocked : false}
+        visitCount={mounted ? memory.visitCount : 1}
+        currentPath={pathname}
+      />
     </div>
   );
 }

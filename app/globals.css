@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --paper-base: #FFF8E1;
@@ -123,6 +125,28 @@
 
 .tactile-btn:active {
   transform: translate(2px, 2px);
+}
+
+@keyframes desk-stamp-shake {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-2px, 2px, 0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate3d(2px, -1px, 0) rotate(0.4deg);
+  }
+  75% {
+    transform: translate3d(-1px, 1px, 0) rotate(-0.2deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.desk-stamp-shake {
+  animation: desk-stamp-shake 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

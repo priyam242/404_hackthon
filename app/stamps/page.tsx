@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Stamp } from "lucide-react";
+import { ArrowLeft, Stamp, Ticket } from "lucide-react";
 import { usePostOffice } from "@/components/PostOfficeProvider";
+import { readCancellationTickets, type CancellationTicket } from "@/lib/visitorMemory";
 
 const STAMPS = [
   {
@@ -93,6 +95,13 @@ function StampIllustration({ motif }: { motif: (typeof STAMPS)[number]["motif"] 
 
 export default function StampsPage() {
   const { locale } = usePostOffice();
+  const [mounted, setMounted] = useState(false);
+  const [tickets, setTickets] = useState<CancellationTicket[]>([]);
+
+  useEffect(() => {
+    setMounted(true);
+    setTickets(readCancellationTickets());
+  }, []);
 
   const heading =
     locale === "hi"
@@ -100,6 +109,20 @@ export default function StampsPage() {
       : locale === "gu"
         ? "ટપાલ ટિકિટ સંગ્રહ"
         : "Commemorative Stamp Cabinet";
+
+  const ticketsHeading =
+    locale === "hi"
+      ? "बचाव शूट से मिले क्लोवर टिकट"
+      : locale === "gu"
+        ? "બચાવ શૂટમાંથી મળેલી ક્લોવર ટિકિટ"
+        : "Punched Clover Cancellation Tickets";
+
+  const emptyTicketsNote =
+    locale === "hi"
+      ? "अभी कोई टिकट नहीं सहेजा गया। किसी टूटे पते (/moon-cheese) पर जाकर लिफ़ाफ़े पर मुहर लगाएँ।"
+      : locale === "gu"
+        ? "હજી સુધી કોઈ ટિકિટ નથી. કોઈ ખોટા સરનામે (/moon-cheese) જઈને પરબીડિયા પર સ્ટેમ્પ લગાવો."
+        : "No cancellation tickets punched yet. Visit a broken address such as /moon-cheese, stamp the envelope, and drop it into the Rescue Chute.";
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
@@ -160,6 +183,61 @@ export default function StampsPage() {
           </article>
         ))}
       </div>
+
+      {/* Saved Collectible Clover Cancellation Tickets from Counter 404 */}
+      <section
+        aria-label={ticketsHeading}
+        className="mt-10 rounded-xl border-2 border-[#2B2623] bg-[#FDF3D0] p-6 shadow-[4px_4px_0_#2B2623]"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#2B2623]/25 pb-3">
+          <div className="flex items-center gap-2">
+            <Ticket className="h-5 w-5 text-[#D93848]" aria-hidden="true" />
+            <h2 className="font-display text-xl font-bold text-[#2B2623]">
+              {ticketsHeading}
+            </h2>
+          </div>
+          <span className="font-mono-code rounded bg-[#2B2623] px-2.5 py-1 text-xs font-bold text-[#FFF8E1]">
+            {mounted ? `${tickets.length} SAVED` : "0 SAVED"}
+          </span>
+        </div>
+
+        {mounted && tickets.length > 0 ? (
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {tickets.map((ticket) => (
+              <div
+                key={ticket.id}
+                className="flex flex-col justify-between rounded-lg border-2 border-[#2B2623] bg-[#FFF8E1] p-4 shadow-[2px_2px_0_#2B2623]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-code text-[11px] font-bold text-[#D93848]">
+                    {ticket.stampLabel}
+                  </span>
+                  <span className="font-mono-code rounded border border-[#2B2623]/30 bg-[#FDF3D0] px-1.5 py-0.5 text-[10px] font-semibold text-[#2B2623]">
+                    #{String(ticket.visitNumber).padStart(3, "0")}
+                  </span>
+                </div>
+                <p className="font-hand mt-2 break-all text-2xl font-bold text-[#2B2623]">
+                  {ticket.brokenPath}
+                </p>
+                <div className="font-mono-code mt-3 flex items-center justify-between border-t border-dashed border-[#2B2623]/20 pt-2 text-[10px] text-[#594F49]">
+                  <span>{ticket.id}</span>
+                  <span>COUNTER 404</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-dashed border-[#2B2623]/30 bg-[#FFF8E1] p-4">
+            <p className="text-sm text-[#594F49]">{emptyTicketsNote}</p>
+            <Link
+              href="/moon-cheese"
+              className="tactile-btn inline-flex items-center gap-1.5 rounded-md border-2 border-[#2B2623] bg-[#D93848] px-3.5 py-2 text-xs font-bold text-[#FFF8E1] shadow-[2px_2px_0_#2B2623]"
+            >
+              <span>Test /moon-cheese</span>
+            </Link>
+          </div>
+        )}
+      </section>
     </div>
   );
 }
