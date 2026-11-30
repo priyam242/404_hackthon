@@ -8,7 +8,7 @@ A small, tactile **Pocket Post Office** built for the **haX.baby 404 Hackathon**
 - **Broken Link (Shallow HTTP 404 Test):** https://pipal-stamp-404.vercel.app/this-does-not-exist
 - **Typo / Fuzzy Route Match Test:** https://pipal-stamp-404.vercel.app/archve
 - **Deep Nested HTTP 404 Test:** https://pipal-stamp-404.vercel.app/sector-9/chimney/lost-parcel
-- **60-Second Demo Video:** https://youtu.be/w-VlAyH8hcE?si=USdPE4NS6TafccSE
+- **60-Second Demo Video:** https://youtu.be/w-VlAyH8hcE?si=Gbe8pIIrulpjX_oQ
 
 ---
 
